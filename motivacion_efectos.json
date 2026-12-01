@@ -1,0 +1,71 @@
+{
+ "nba": {
+  "eliminado": {
+   "n": 181,
+   "medido": -4.75,
+   "ee": 1.26,
+   "efecto": -4.34
+  },
+  "fijo": {
+   "n": 18,
+   "medido": -8.63,
+   "ee": 3.4,
+   "efecto": -5.46
+  },
+  "1.º seguro": {
+   "n": 19,
+   "medido": -5.03,
+   "ee": 3.32,
+   "efecto": -3.91
+  },
+  "_pts_por_elo": {
+   "efecto": 0.04639
+  }
+ },
+ "nfl": {
+  "eliminado": {
+   "n": 89,
+   "medido": -0.25,
+   "ee": 1.71,
+   "efecto": -0.43
+  },
+  "fijo": {
+   "n": 2,
+   "medido": -17.68,
+   "ee": 9.39,
+   "efecto": -5.27
+  },
+  "1.º seguro": {
+   "n": 2,
+   "medido": -31.76,
+   "ee": 9.37,
+   "efecto": -6.58
+  },
+  "_pts_por_elo": {
+   "efecto": 0.04527
+  }
+ },
+ "mlb": {
+  "eliminado": {
+   "n": 409,
+   "medido": -0.73,
+   "ee": 0.26,
+   "efecto": -0.59
+  },
+  "fijo": {
+   "n": 17,
+   "medido": 0.55,
+   "ee": 1.11,
+   "efecto": -0.07
+  },
+  "1.º seguro": {
+   "n": 9,
+   "medido": -0.11,
+   "ee": 1.52,
+   "efecto": -0.19
+  },
+  "_pts_por_elo": {
+   "efecto": 0.01242
+  }
+ }
+}

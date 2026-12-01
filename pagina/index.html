@@ -1,0 +1,323 @@
+<meta name="dash-one-writer">
+<link rel="stylesheet" href="lx.css">
+<div class="lx">
+  <header class="lx-head" id="resumen">
+    <h1>Pronósticos NBA · NFL · NHL · MLB · LMP · LMB · NCAA</h1>
+    <p class="lx-take" data-sec-only="partidos temporada" data-liga-only="NBA NFL NHL LMP LMB NCAAM NCAAW" data-temp="activa">Temporada <b data-draw="t-temp" data-source="ligas" data-field="temporada">—</b> · <b data-draw="t-n" data-source="ligas" data-field="juegos_proximos">—</b> juegos del <b data-draw="t-desde" data-source="ligas" data-field="desde">—</b> al <b data-draw="t-hasta" data-source="ligas" data-field="hasta">—</b>. Probabilidades, no certezas: un favorito claro también pierde a menudo.</p>
+    <p class="lx-take" data-sec-only="partidos temporada" data-liga-only="MLB" hidden>Temporada baja: la temporada <b data-draw="t-temp" data-source="ligas" data-field="temporada">—</b> terminó el <b data-draw="t-ult" data-source="ligas" data-field="ultimo_jugado">—</b> y <b data-draw="t-camp" data-source="ligas" data-field="campeon">—</b> ganó la Serie Mundial <b data-draw="t-serie" data-source="ligas" data-field="serie_final">—</b>. No hay juegos que pronosticar hasta la primavera.</p>
+    <p class="lx-take" data-sec-only="partidos temporada" data-liga-only="LMB" data-temp="baja" hidden>Temporada baja: la temporada <b data-draw="t-temp" data-source="ligas" data-field="temporada">—</b> terminó el <b data-draw="t-ult" data-source="ligas" data-field="ultimo_jugado">—</b> y <b data-draw="t-camp" data-source="ligas" data-field="campeon">—</b> ganó la Serie del Rey <b data-draw="t-serie" data-source="ligas" data-field="serie_final">—</b>. No hay juegos que pronosticar hasta abril.</p>
+    <p class="lx-take" data-sec-only="recomendaciones" hidden>Una recomendación por juego de la próxima semana en la NBA, la NFL, la NHL y la Liga Mexicana del Pacífico (en la NCAA, de los próximos tres días), y tu propia lista con cualquier opción del modelo. Probabilidades, no certezas.</p>
+    <p class="lx-take" data-sec-only="analisis" hidden>Análisis juego a juego con contexto: tabla y racha, descanso, bajas publicadas, lo que dice el modelo y qué puede romper el pronóstico.</p>
+    <p class="lx-take" data-sec-only="resultados" data-res-only="dia" hidden>Lo que pronosticamos y lo que pasó en los juegos de ayer.</p>
+    <p class="lx-take" data-sec-only="resultados" data-res-only="semana" hidden>Lo que pronosticamos y lo que pasó en los juegos de la semana anterior, de lunes a domingo.</p>
+    <p class="lx-take" data-sec-only="posiciones" hidden>Clasificación de cada liga con los resultados más recientes. Solo de consulta.</p>
+    <p class="lx-take" data-sec-only="calibracion" hidden>Qué tan bien calibradas están las probabilidades y cuánto se equivoca el modelo en cada liga.</p>
+    <nav class="lx-tabs lx-main-tabs" role="tablist" aria-label="Sección">
+      <button class="lx-tab" type="button" role="tab" id="tab-partidos" data-sec="partidos">Partidos</button>
+      <button class="lx-tab" type="button" role="tab" id="tab-recomendaciones" data-sec="recomendaciones">Recomendaciones</button>
+      <button class="lx-tab" type="button" role="tab" id="tab-analisis" data-sec="analisis">Análisis</button>
+      <button class="lx-tab" type="button" role="tab" id="tab-resultados" data-sec="resultados">Resultados</button>
+      <button class="lx-tab" type="button" role="tab" id="tab-posiciones" data-sec="posiciones">Posiciones</button>
+      <button class="lx-tab" type="button" role="tab" id="tab-temporada" data-sec="temporada">Temporada</button>
+      <button class="lx-tab" type="button" role="tab" id="tab-calibracion" data-sec="calibracion">Calibración</button>
+    </nav>
+    <nav class="lx-tabs lx-subtabs" role="tablist" aria-label="Liga" data-sec-only="partidos analisis posiciones temporada">
+      <button class="lx-tab" type="button" role="tab" id="nba" data-liga="NBA">NBA · basquetbol</button>
+      <button class="lx-tab" type="button" role="tab" id="nfl" data-liga="NFL">NFL · futbol americano</button>
+      <button class="lx-tab" type="button" role="tab" id="nhl" data-liga="NHL">NHL · hockey</button>
+      <button class="lx-tab" type="button" role="tab" id="mlb" data-liga="MLB">MLB · beisbol</button>
+      <button class="lx-tab" type="button" role="tab" id="lmp" data-liga="LMP">LMP · Liga Mexicana del Pacífico</button>
+      <button class="lx-tab" type="button" role="tab" id="lmb" data-liga="LMB">LMB · Liga Mexicana de Beisbol</button>
+      <button class="lx-tab" type="button" role="tab" id="ncaam" data-liga="NCAAM">NCAA masculino</button>
+      <button class="lx-tab" type="button" role="tab" id="ncaaw" data-liga="NCAAW">NCAA femenino</button>
+    </nav>
+    <nav class="lx-tabs lx-subtabs" role="tablist" aria-label="Resultados" data-sec-only="resultados" hidden>
+      <button class="lx-tab" type="button" role="tab" id="dia" data-res="dia">Día anterior</button>
+      <button class="lx-tab" type="button" role="tab" id="semana" data-res="semana">Semana anterior</button>
+    </nav>
+  </header>
+
+  <!-- ============ PARTIDOS ============ -->
+  <section class="lx-card" id="fiabilidad" data-sec-only="partidos">
+    <details class="lx-fold">
+      <summary><h2>Qué tan fiable es el pronóstico en esta liga</h2></summary>
+      <p class="lx-note">Prueba sin mirar el futuro en la última temporada completa: cada semana el modelo se reentrena solo con juegos anteriores. Log loss: error de las probabilidades, menor es mejor; la línea base da a todos los locales la misma probabilidad histórica. Recomendación: la selección del día que se habría publicado en cada juego; si su acierto real se parece al que prometía, sus probabilidades son confiables.</p>
+      <div class="lx-fiab">
+        <div class="lx-kpi"><span class="ic">✓</span><b data-draw="f" data-k="acierto_modelo" data-source="fiabilidad">—</b><span>ganador acertado</span></div>
+        <div class="lx-kpi"><span class="ic">M</span><b data-draw="f" data-k="ll_modelo" data-source="fiabilidad">—</b><span>log loss del modelo</span></div>
+        <div class="lx-kpi"><span class="ic">B</span><b data-draw="f" data-k="ll_base" data-source="fiabilidad">—</b><span>log loss línea base</span></div>
+        <div class="lx-kpi" data-liga-only="NFL NBA NHL MLB" hidden><span class="ic">$</span><b data-draw="f" data-k="ll_mercado" data-source="fiabilidad">—</b><span>log loss del mercado</span></div>
+        <div class="lx-kpi" data-liga-only="NFL NBA" hidden><span class="ic">±</span><b data-draw="f" data-k="acierto_ats" data-source="fiabilidad">—</b><span>acierto contra el spread</span></div>
+        <div class="lx-kpi"><span class="ic">↕</span><b data-draw="f" data-k="err_margen" data-source="fiabilidad">—</b><span>error medio en el margen</span></div>
+        <div class="lx-kpi"><span class="ic">#</span><b data-draw="f" data-k="juegos" data-source="fiabilidad">—</b><span>juegos evaluados</span></div>
+        <div class="lx-kpi"><span class="ic">★</span><b data-draw="f" data-k="rec_acierto" data-source="fiabilidad">—</b><span>recomendación acertada</span></div>
+        <div class="lx-kpi"><span class="ic">%</span><b data-draw="f" data-k="rec_prob_media" data-source="fiabilidad">—</b><span>acierto que prometía la recomendación</span></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="lx-card" data-sec-only="partidos" data-liga-only="MLB" hidden id="mlb-baja">
+    <h2>Sin juegos de MLB por ahora</h2>
+    <p class="lx-note">La temporada regular empieza en primavera. Mientras tanto, en Temporada están el ranking de poder, los mejores abridores y las tendencias del año, y en Posiciones la tabla final de cada división.</p>
+  </section>
+
+  <section class="lx-card" data-sec-only="partidos" data-liga-only="LMB" data-temp="baja" hidden id="lmb-baja">
+    <h2>Sin juegos de la LMB por ahora</h2>
+    <p class="lx-note">La Liga Mexicana de Beisbol se juega de abril a septiembre. Mientras tanto, en Temporada están el ranking de poder y las tendencias de cada año, y en Posiciones la tabla final de cada zona.</p>
+  </section>
+
+  <p class="lx-note lx-ncaa" data-sec-only="partidos" data-liga-only="LMB" data-temp="activa" hidden>Liga Mexicana de Beisbol: veinte equipos en las zonas Norte y Sur, con series de tres juegos seguidos. Las carreras se modelan como en la MLB, pero sin abridores ni momios, que la fuente no publica. Si hay doble juego el mismo día, se pronostica una sola vez. En la prueba de la temporada 2026 el modelo acertó al ganador en un 57% de los juegos.</p>
+  <p class="lx-note lx-ncaa" data-sec-only="partidos" data-liga-only="NCAAM NCAAW" hidden>División I: unos 365 equipos y cientos de juegos por semana, así que aquí van solo los juegos de los próximos tres días entre equipos de la División I. Con tantos equipos y pocos juegos entre conferencias, al inicio de la temporada los pronósticos son menos seguros que en la NBA.</p>
+  <p class="lx-note lx-ncaa" data-sec-only="partidos" data-liga-only="NHL" hidden>En la NHL los goles se modelan como en el beisbol (pocos tantos por equipo, no una curva normal). Si empatan al final del tiempo regular, gana quien se lleve la prórroga o los penales, por un gol. Es la liga más pareja: en la prueba de la temporada pasada el modelo acertó al ganador en un 55% de los juegos.</p>
+  <p class="lx-note lx-ncaa" data-sec-only="partidos" data-liga-only="LMP" hidden>Liga Mexicana del Pacífico: beisbol invernal de octubre a enero con diez equipos, que suelen jugarse series de tres juegos seguidos. Las carreras se modelan como en la MLB, pero sin abridores ni momios, que la fuente no publica, y las plantillas cambian mucho con los refuerzos, así que casi ningún juego pasa de 60%. Si hay doble juego el mismo día, se pronostica una sola vez. En la prueba de la temporada pasada y lo que va de esta, el modelo acertó al ganador en un 58% de los juegos.</p>
+  <div class="lx-main" data-sec-only="partidos" data-liga-only="NBA NFL NHL LMP LMB NCAAM NCAAW" data-temp="activa">
+    <section class="lx-card" id="partidos">
+      <h2>Partidos</h2>
+      <p class="lx-note">Elige un juego para ver su pronóstico completo. Visitante arriba, local abajo; la hora es la de tu dispositivo.</p>
+      <div class="lx-list-tools" data-draw="chips" data-source="juegos">—</div>
+      <div class="lx-list" data-draw="lista" data-source="juegos">—</div>
+    </section>
+    <div class="lx-detail" id="detalle">
+      <section class="lx-card lx-hero" id="partido" data-draw="hero" data-source="juegos">—</section>
+      <div class="lx-grid">
+        <section class="lx-card" id="resultado">
+          <h3>Quién gana</h3>
+          <p class="lx-note">Probabilidad final: ensamble de Elo y ratings de ataque/defensa. Si empatan, cuenta quien gana en tiempo extra.</p>
+          <div class="lx-donut-wrap" data-draw="dona" data-source="juegos">—</div>
+          <div class="lx-src"><span>Elo</span><div data-draw="d-st" data-k="p_elo_local" data-source="juegos">—</div></div>
+          <div class="lx-src"><span>Ataque/defensa</span><div data-draw="d-st" data-k="p_ratings_local" data-source="juegos">—</div></div>
+          <div class="lx-src" data-liga-only="NFL NBA NHL MLB" hidden><span>Mercado</span><div data-draw="d-st" data-k="p_mercado_local" data-source="juegos">—</div></div>
+          <div class="lx-mk">
+            <div><b data-draw="d-v" data-k="momio_justo_visita" data-source="juegos">—</b><span>momio justo del visitante</span></div>
+            <div><b data-draw="d-v" data-k="momio_justo_local" data-source="juegos">—</b><span>momio justo del local</span></div>
+          </div>
+        </section>
+        <section class="lx-card" id="escenarios">
+          <h3>Tres escenarios</h3>
+          <p class="lx-note">De menos a más probable: cada desenlace con su marcador típico (local-visita).</p>
+          <div class="lx-scen" data-draw="d-esc" data-source="juegos">—</div>
+          <div class="lx-mk">
+            <div><b data-draw="d-v" data-k="p_cerrado" data-source="juegos">—</b><span>se decide por poco</span></div>
+            <div><b data-draw="d-v" data-k="p_holgado" data-source="juegos">—</b><span>el favorito gana holgado</span></div>
+          </div>
+        </section>
+      </div>
+      <section class="lx-card" id="marcador">
+        <h3>Marcador esperado</h3>
+        <p class="lx-note">Puntos esperados de cada equipo; la franja va del escenario bajo al alto (ocho de cada diez juegos caen dentro).</p>
+        <div data-draw="d-marcador" data-source="juegos">—</div>
+        <div class="lx-mk">
+          <div><b data-draw="d-v" data-k="linea_justa" data-source="juegos">—</b><span>línea justa del local</span></div>
+          <div><b data-draw="d-v" data-k="margen" data-source="juegos">—</b><span>margen esperado del local</span></div>
+          <div><b data-draw="d-v" data-k="total_justo" data-source="juegos">—</b><span>total justo</span></div>
+        </div>
+      </section>
+      <div class="lx-grid">
+        <section class="lx-card" id="margen">
+          <h3>Por cuánto gana</h3>
+          <p class="lx-note">Probabilidad de cada rango de margen final.</p>
+          <div class="lx-bars" data-draw="d-margen" data-source="margenes">—</div>
+        </section>
+        <section class="lx-card" id="totales">
+          <h3>Puntos totales: más o menos</h3>
+          <p class="lx-note">Probabilidad de que la suma supere cada línea.<span data-liga-only="NFL NBA NHL MLB" hidden> En negritas, la del mercado cuando ya la hay.</span></p>
+          <div class="lx-table-wrap">
+            <table class="lx-table" data-source="totales" data-row-key="id,linea">
+              <thead><tr><th data-field="linea">Línea</th><th class="num" data-field="p_mas">Más</th><th class="num" data-field="p_menos">Menos</th></tr></thead>
+              <tbody data-draw="d-totales" data-source="totales"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <section class="lx-card" data-liga-only="NFL NBA NHL MLB" hidden id="mercado">
+        <h3>Frente a las líneas del mercado</h3>
+        <p class="lx-note">Probabilidades del modelo contra las líneas del mercado: de cierre en la NFL y del día del juego en NBA, NHL y MLB, que se publican la misma mañana (antes aparecen con guion). En NHL y MLB la línea del local es la de ±1.5. Si difieren mucho, lo más probable es que el mercado sepa algo que el modelo no (lesiones, alineaciones, abridores, porteros).</p>
+        <div class="lx-mk">
+          <div><b data-draw="d-v" data-k="spread" data-source="juegos">—</b><span>spread del local</span></div>
+          <div><b data-draw="d-v" data-k="p_cubre_local" data-source="juegos">—</b><span>cubre el local</span></div>
+          <div><b data-draw="d-v" data-k="p_cubre_visita" data-source="juegos">—</b><span>cubre el visitante</span></div>
+          <div><b data-draw="d-v" data-k="total_mercado" data-source="juegos">—</b><span>total del mercado</span></div>
+          <div><b data-draw="d-v" data-k="p_mas_mercado" data-source="juegos">—</b><span>más de ese total</span></div>
+          <div><b data-draw="d-v" data-k="p_mercado_local" data-source="juegos">—</b><span>local según el mercado</span></div>
+          <div><b data-draw="d-v" data-k="dif_mercado" data-source="juegos">—</b><span>modelo − mercado</span></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ RECOMENDACIONES ============ -->
+  <section class="lx-combos" data-sec-only="recomendaciones" hidden id="pronosticos">
+    <section class="lx-card" id="recomendaciones">
+      <h2>Recomendación por partido</h2>
+      <p class="lx-note">Una selección por juego: entre las que tienen de <b data-draw="k-rmin">—</b> a <b data-draw="k-rmax">—</b> de probabilidad, la que más se aparta de lo típico en su liga (columna «Típico», la frecuencia histórica de esa selección). Mercados: ganador, hándicap, total de puntos y puntos por equipo. El modelo no le gana al mercado en las pruebas: es una referencia, no una invitación a apostar. Si apuestas, hazlo con montos que puedas perder.</p>
+      <div class="lx-controls">
+        <label>Liga<select class="lx-select" data-draw="sel-rliga" data-source="mercados" aria-label="Liga de las recomendaciones"></select></label>
+        <label>Fecha<select class="lx-select" data-draw="sel-rfecha" data-source="mercados" aria-label="Fecha de las recomendaciones"></select></label>
+      </div>
+      <div class="lx-table-wrap">
+        <table class="lx-table" id="lx-rec" data-source="mercados" data-row-key="sel">
+          <thead><tr><th data-field="partido">Partido</th><th data-field="mercado">Selección</th><th class="num" data-field="prob">Prob.</th><th class="num" data-field="base">Típico</th><th class="num" data-field="cuota_justa">Cuota justa</th><th class="num" data-field="cuota">Cuota mercado</th><th>Mi lista</th></tr></thead>
+          <tbody data-draw="rec" data-source="mercados"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="lx-card" id="constructor">
+      <h2>Arma tu lista</h2>
+      <p class="lx-note">Elige un juego y toca las opciones que quieras sumar a tu lista. Cada una muestra su probabilidad y la cuota justa (sin margen de la casa); el ganador trae también la cuota del mercado en la NFL.</p>
+      <div class="lx-controls">
+        <label>Liga<select class="lx-select" data-draw="sel-cliga" data-source="juegos" aria-label="Liga"></select></label>
+        <label>Partido<select class="lx-select" data-draw="sel-cjuego" data-source="juegos" aria-label="Partido"></select></label>
+      </div>
+      <div data-draw="opts" data-source="mercados">—</div>
+    </section>
+    <section class="lx-card" id="mi-lista">
+      <h2>Mi lista</h2>
+      <p class="lx-note">Se conserva mientras el dashboard siga abierto. La probabilidad de acertar todas es el producto de cada una, válido solo si son de juegos distintos.</p>
+      <div class="lx-fiab" data-draw="lista-kpis" data-source="mercados">—</div>
+      <p class="lx-note lx-warn" data-draw="lista-nota" data-source="mercados">—</p>
+      <div class="lx-table-wrap">
+        <table class="lx-table" data-source="mercados" data-row-key="sel">
+          <thead><tr><th data-field="partido">Partido</th><th data-field="mercado">Selección</th><th class="num" data-field="prob">Prob.</th><th class="num" data-field="cuota_justa">Cuota justa</th><th class="num" data-field="cuota">Cuota mercado</th><th>Quitar</th></tr></thead>
+          <tbody data-draw="milista" data-source="mercados"></tbody>
+        </table>
+      </div>
+      <div class="lx-controls"><button type="button" class="lx-btn" id="lx-vaciar">Vaciar lista</button></div>
+    </section>
+  </section>
+
+  <!-- ============ ANÁLISIS ============ -->
+  <section class="lx-combos" data-sec-only="analisis" hidden id="analisis">
+    <section class="lx-card" id="analisis-intro">
+      <h2>Análisis</h2>
+      <p class="lx-note">Elige la liga arriba y el día o el juego en los menús. Cada ficha se escribe con los datos del día, como lo haría un analista: además de la probabilidad del modelo (en NFL, NBA, NHL y MLB, mezclada con el mercado cuando ya hay momios), el momento de cada equipo, su descanso, los enfrentamientos previos, las bajas del reporte de lesiones de ESPN (NBA, NFL y NHL; la NCAA y la LMP no publican uno) y qué puede romper el pronóstico. Las bajas cambian hasta poco antes del juego y el modelo no las descuenta. Son probabilidades, no consejos de apuesta.</p>
+      <div class="lx-controls">
+        <label>Día<select class="lx-select" data-draw="sel-adia" data-source="analisis" aria-label="Día del análisis"></select></label>
+        <label>Juego<select class="lx-select" data-draw="sel-ajuego" data-source="analisis" aria-label="Juego del análisis"></select></label>
+      </div>
+    </section>
+    <div class="lx-ana" data-draw="ana" data-source="analisis">—</div>
+  </section>
+
+  <!-- ============ RESULTADOS ============ -->
+  <section class="lx-combos" data-sec-only="resultados" hidden id="resultados">
+    <section class="lx-card">
+      <h2><span data-res-only="dia">Día anterior</span><span data-res-only="semana" hidden>Semana anterior</span> <span class="lx-note" data-draw="res-titulo" data-source="dia semana">—</span></h2>
+      <p class="lx-note">Cada juego con el último pronóstico antes de empezar frente al resultado real: ganador, puntos totales, margen, la recomendación del día y, en la NFL, el lado elegido contra el spread. Los juegos marcados como reconstruidos se calcularon con el modelo usando solo datos previos a cada juego, porque cuando se jugaron todavía no se guardaba el registro.</p>
+      <div class="lx-controls"><label>Liga<select class="lx-select" data-draw="sel-resliga" data-source="dia semana" aria-label="Liga de los resultados"></select></label></div>
+      <div class="lx-fiab" data-draw="res-kpis" data-source="dia_resumen semana_resumen">—</div>
+    </section>
+    <div class="lx-sem-grid" data-draw="res-cards" data-source="dia semana">—</div>
+  </section>
+
+  <!-- ============ POSICIONES ============ -->
+  <section class="lx-card" data-sec-only="posiciones" hidden id="posiciones">
+    <h2>Posiciones</h2>
+    <p class="lx-note">Tabla de la temporada regular calculada con los resultados en los datos. Solo de consulta: no cambia los pronósticos. JD: juegos detrás del líder del grupo. En la NHL, P incluye las derrotas en prórroga o penales, que dan un punto (Pts: 2 por victoria); pasan a playoffs los tres primeros de cada división y dos comodines por conferencia. En la NCAA, cada conferencia se ordena por su récord en juegos de conferencia (columna Conf.), que empiezan en diciembre y enero. En la LMP se muestra el récord de toda la temporada; la clasificación oficial a playoffs se decide por puntos en cada vuelta. En la LMB, la tabla de cada zona. Racha: últimos cinco juegos, el más reciente a la derecha (G gana, P pierde). El color a la izquierda marca la zona.</p>
+    <div class="lx-table-wrap">
+      <table class="lx-table lx-standings" data-source="posiciones" data-row-key="clave">
+        <thead><tr><th data-field="pos">#</th><th data-field="equipo">Equipo</th><th class="num" data-field="pj">PJ</th><th class="num" data-field="g">G</th><th class="num" data-field="p">P</th><th class="num" data-field="pct">%</th><th class="num" data-field="jd" data-liga-only="NBA NFL MLB LMP LMB">JD</th><th class="num" data-field="pts" data-liga-only="NHL" hidden>Pts</th><th class="num" data-field="conf_rec" data-liga-only="NCAAM NCAAW" hidden>Conf.</th><th class="num opt" data-field="pf">PF</th><th class="num opt" data-field="pc">PC</th><th class="num" data-field="dif">Dif.</th><th class="opt" data-field="forma">Racha</th></tr></thead>
+        <tbody data-draw="pos" data-source="posiciones"></tbody>
+      </table>
+    </div>
+    <div class="lx-leyenda" data-draw="pos-ley" data-source="posiciones">—</div>
+  </section>
+
+  <!-- ============ TEMPORADA ============ -->
+  <section class="lx-card" data-sec-only="temporada" data-liga-only="NBA NFL" id="temporada">
+    <h2>Proyección de la temporada y los playoffs</h2>
+    <p class="lx-note"><b data-draw="t-sims" data-source="ligas" data-field="sims">—</b> simulaciones de los <b data-draw="t-rest" data-source="ligas" data-field="juegos_restantes">—</b> juegos que faltan con la probabilidad del modelo en cada uno, y después los playoffs con el formato de la liga. La fuerza de los equipos se deja fija, así que los extremos son algo más probables de lo que aquí aparece.<span data-liga-only="NBA"> Playoffs incluye a quien sale del play-in.</span></p>
+    <h3 class="lx-sec">Probabilidad de ser campeón</h3>
+    <div class="lx-bars" data-draw="campeon" data-source="ranking">—</div>
+    <h3 class="lx-sec">Todos los equipos</h3>
+    <p class="lx-note">Bajo y alto: rango de victorias en ocho de cada diez simulaciones. Elige un equipo para ver su distribución.</p>
+    <div class="lx-table-wrap" data-liga-only="NBA">
+      <table class="lx-table click" data-source="ranking" data-row-key="liga,equipo" id="tabla-nba">
+        <thead><tr><th data-field="nombre">Equipo</th><th data-field="conferencia">Conf.</th><th class="num" data-field="record">Récord</th><th class="num" data-field="victorias_proy">Victorias</th><th class="num" data-field="victorias_p10">Bajo</th><th class="num" data-field="victorias_p90">Alto</th><th class="num" data-field="p_playoffs">Playoffs</th><th class="num" data-field="p_playin">Play-in</th><th class="num" data-field="p_final_conf">Final conf.</th><th class="num" data-field="p_final">Finales</th><th class="num" data-field="p_campeon">Campeón</th></tr></thead>
+        <tbody data-draw="proy" data-source="ranking"></tbody>
+      </table>
+    </div>
+    <div class="lx-table-wrap" data-liga-only="NFL" hidden>
+      <table class="lx-table click" data-source="ranking" data-row-key="liga,equipo" id="tabla-nfl">
+        <thead><tr><th data-field="nombre">Equipo</th><th data-field="division">División</th><th class="num" data-field="record">Récord</th><th class="num" data-field="victorias_proy">Victorias</th><th class="num" data-field="victorias_p10">Bajo</th><th class="num" data-field="victorias_p90">Alto</th><th class="num" data-field="p_division">División</th><th class="num" data-field="p_playoffs">Playoffs</th><th class="num" data-field="p_bye">Descanso</th><th class="num" data-field="p_final_conf">Final conf.</th><th class="num" data-field="p_final">Super Bowl</th><th class="num" data-field="p_campeon">Campeón</th></tr></thead>
+        <tbody data-draw="proy" data-source="ranking"></tbody>
+      </table>
+    </div>
+    <h3 class="lx-sec">Victorias al final de la temporada: <span data-draw="dist-team" data-source="ranking" data-field="nombre">—</span></h3>
+    <p class="lx-note">Proyección <b data-draw="dist-v" data-k="victorias_proy" data-source="ranking">—</b> victorias; lleva <b data-draw="dist-v" data-k="victorias_actuales" data-source="ranking">—</b> en <b data-draw="dist-v" data-k="juegos_jugados" data-source="ranking">—</b> juegos.</p>
+    <div class="lx-chart" style="min-height: 200px" data-draw="dist" data-source="victorias"></div>
+  </section>
+
+  <section class="lx-card" data-sec-only="temporada" id="ranking">
+    <h2>Ranking de poder</h2>
+    <p class="lx-note">Ataque y defensa: <span data-draw="t-unidad" data-source="ligas" data-field="unidad">—</span> por juego mejor que un equipo promedio, con más peso a lo reciente; neto es la suma. Suerte: % de victorias real menos el que justifica su diferencial; los equipos con mucha suerte suelen regresar a su nivel.</p>
+    <div class="lx-table-wrap">
+      <table class="lx-table" data-source="ranking" data-row-key="liga,equipo">
+        <thead><tr><th class="num" data-field="rank_poder">#</th><th data-field="nombre">Equipo</th><th class="num" data-field="record">Récord</th><th class="num" data-field="ataque">Ataque</th><th class="num" data-field="defensa">Defensa</th><th class="num" data-field="neto">Neto</th><th class="num" data-field="elo">Elo</th><th class="num" data-field="pct">% victorias</th><th class="num" data-field="pct_pitag">% pitagórico</th><th class="num" data-field="suerte">Suerte</th><th class="num" data-field="racha">Racha</th></tr></thead>
+        <tbody data-draw="rank" data-source="ranking"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lx-card" data-sec-only="temporada" data-liga-only="MLB" hidden id="abridores">
+    <h2>Lanzadores abridores que más pesan en el pronóstico</h2>
+    <p class="lx-note">Carreras por juego que permite su equipo con él en la loma frente a un abridor promedio (negativo es mejor), con muestra suficiente; junto al nombre, sus aperturas en los datos.</p>
+    <div class="lx-grid">
+      <div><h3 class="lx-sec">Mejores</h3><div class="lx-bars" data-draw="abr" data-g="mejores" data-source="abridores">—</div></div>
+      <div><h3 class="lx-sec">Peores</h3><div class="lx-bars" data-draw="abr" data-g="peores" data-source="abridores">—</div></div>
+    </div>
+  </section>
+
+  <section class="lx-card" data-sec-only="temporada" id="tendencias">
+    <h2>Tendencias por temporada</h2>
+    <p class="lx-note">Promedios de cada temporada en los datos; la última va en curso.</p>
+    <div class="lx-table-wrap">
+      <table class="lx-table" data-source="temporadas" data-row-key="liga,temporada">
+        <thead><tr><th data-field="temporada">Temporada</th><th class="num" data-field="juegos">Juegos</th><th class="num" data-field="pts_equipo">Por equipo</th><th class="num" data-field="total_juego">Total por juego</th><th class="num" data-field="local_gana">Gana el local</th><th class="num" data-field="margen_local">Margen del local</th><th class="num" data-field="un_tanto" data-liga-only="NFL NHL MLB LMP LMB">Juegos cerrados</th><th class="num" data-field="favorito_gana" data-liga-only="NFL" hidden>Gana el favorito</th><th class="num" data-field="mas_over" data-liga-only="NFL" hidden>Sale más (over)</th></tr></thead>
+        <tbody data-draw="tend" data-source="temporadas"></tbody>
+      </table>
+    </div>
+    <p class="lx-note" data-liga-only="NFL" hidden>Juegos cerrados: por tres puntos o menos. Favorito y over, según las líneas de cierre.</p>
+    <p class="lx-note" data-liga-only="MLB LMP LMB" hidden>Juegos cerrados: por una carrera. En la LMP y la LMB los juegos incluyen los de playoffs.</p>
+    <p class="lx-note" data-liga-only="NHL" hidden>Juegos cerrados: por un gol (incluye prórroga y penales).</p>
+  </section>
+
+  <!-- ============ CALIBRACIÓN ============ -->
+  <section class="lx-combos" data-sec-only="calibracion" hidden id="calibracion">
+    <section class="lx-card">
+      <h2>Calibración</h2>
+      <p class="lx-note">¿Lo que el modelo dio como probable ocurrió con esa frecuencia? Cada punto agrupa un tramo de probabilidad de victoria del local: horizontal, la probabilidad media pronosticada; vertical, la frecuencia real. Sobre la diagonal, calibración perfecta. Prueba sin mirar el futuro en la última temporada completa.</p>
+      <div class="lx-legend" data-draw="cal-ley" data-source="calibracion">—</div>
+      <div class="lx-chart" style="max-width: 30rem; min-height: 280px" data-draw="cal" data-source="calibracion"></div>
+    </section>
+    <section class="lx-card">
+      <h3>Por liga</h3>
+      <div class="lx-table-wrap">
+        <table class="lx-table" data-source="fiabilidad" data-row-key="liga">
+          <thead><tr><th data-field="liga">Liga</th><th class="num" data-field="juegos">Juegos</th><th class="num" data-field="acierto_modelo">Acierto</th><th class="num" data-field="ll_modelo">Log loss</th><th class="num" data-field="ll_base">Línea base</th><th class="num" data-field="ll_mercado">Mercado</th><th class="num" data-field="brier_modelo">Brier</th><th class="num" data-field="err_margen">Error margen</th><th class="num" data-field="err_total">Error total</th><th class="num" data-field="acierto_ats">ATS</th><th class="num" data-field="acierto_ou">Más/menos</th><th class="num" data-field="rec_acierto">Recom. real</th><th class="num" data-field="rec_prob_media">Recom. prevista</th></tr></thead>
+          <tbody data-draw="cal-tabla" data-source="fiabilidad"></tbody>
+        </table>
+      </div>
+      <p class="lx-note">ATS: acierto del lado que el modelo prefiere contra el spread de cierre (NFL y NBA); con el momio estándar hace falta acertar más de la mitad para no perder.</p>
+    </section>
+  </section>
+
+  <details class="lx-card lx-metodo" id="metodo">
+    <summary>Cómo se calcula</summary>
+    <dl>
+      <dt>Elo</dt><dd>Fuerza de cada equipo que sube o baja tras cada juego según resultado y margen, con ventaja de local y regreso parcial a la media entre temporadas.</dd>
+      <dt>Ataque y defensa</dt><dd>Puntos, goles o carreras que anota y permite cada equipo frente al promedio, con más peso a lo reciente; incluye descanso y, en MLB, el abridor.</dd>
+      <dt>Marcador y opciones</dt><dd>El margen y el total siguen una distribución normal con la dispersión de cada liga (en MLB, LMP, LMB y NHL, binomial negativa por equipo); de ahí salen hándicaps, totales, puntos por equipo y escenarios.</dd>
+      <dt>Mercado</dt><dd>En NFL, NBA, NHL y MLB la probabilidad del modelo se mezcla con la del momio sin el margen de la casa, y el total con la línea de más/menos (en NFL y NBA también el margen con el spread). El peso de cada uno se ajustó con la temporada anterior sin mirar la siguiente; el mercado pesa mucho porque ve lo que el modelo no: lesiones, descansos, abridores y porteros. Los momios de NBA, NHL y MLB son los de ESPN, que suelen salir el mismo día del juego: antes de eso el pronóstico es solo del modelo.</dd>
+      <dt>Recomendación</dt><dd>Entre las opciones de cada juego con probabilidad moderadamente alta, la que más supera su frecuencia histórica en la liga.</dd>
+      <dt>Proyección</dt><dd>Monte Carlo del resto del calendario y de los playoffs con su formato (NBA y NFL).</dd>
+      <dt>NHL</dt><dd>Goles con binomial negativa por equipo, ventaja de local y cansancio por jugar dos días seguidos; ajustado con la temporada 2025-26. Sin simulación de la temporada todavía.</dd>
+      <dt>LMP</dt><dd>Carreras con binomial negativa por equipo y ventaja de local, sin abridores; ajustado con las temporadas 2025-26 y 2026-27: la fuerza de cada franquicia pesa mucho de una temporada a otra y el modelo de carreras cuenta más que Elo. Sin simulación de la temporada ni ajuste por lo que se juega cada equipo.</dd>
+      <dt>LMB</dt><dd>Mismo modelo que la LMP con los veinte equipos de la Liga Mexicana de Beisbol, ajustado con las temporadas 2025 y 2026; mitad Elo y mitad modelo de carreras, porque las dos temporadas no coincidieron en cuál pesa más. Sin abridores, simulación de la temporada ni ajuste por lo que se juega cada equipo.</dd>
+      <dt>NCAA</dt><dd>Mismo modelo con la División I masculina y femenina (unos 365 equipos cada una), ajustado con la temporada 2025-26: más regreso a la media entre temporadas por la rotación de plantillas y más peso a todo el año porque cada equipo juega poco más de 30 juegos. Solo cuenta juegos entre equipos de la División I y no ajusta por lo que se juega cada equipo: en la NCAA todos llegan al torneo de su conferencia.</dd>
+      <dt>Qué se juega cada equipo</dt><dd>Al final de la temporada regular, el modelo le resta puntos al equipo ya eliminado, al que ya tiene su lugar decidido en la tabla y al que ya aseguró el 1.er lugar de su conferencia. Lo resta medido en temporadas pasadas: en NBA, unos 4 puntos al eliminado y 4 a 5 al que ya tiene su lugar; en NFL, 5 a 7 al que ya tiene su lugar y casi nada al eliminado; en MLB, media carrera al eliminado. Cuando aplica, aparece en la ficha del juego.</dd>
+      <dt>Lo que no ve</dt><dd>Lesiones, alineaciones, traspasos recientes ni clima.</dd>
+    </dl>
+  </details>
+</div>
+<script src="app1.js"></script>
+<script src="app2.js"></script>

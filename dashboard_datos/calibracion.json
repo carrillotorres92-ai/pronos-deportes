@@ -1,0 +1,373 @@
+[
+ {
+  "liga": "NBA",
+  "tramo": "0–20%",
+  "juegos": 90,
+  "prob_media": 0.14887953630747763,
+  "frecuencia_real": 0.07777777777777778
+ },
+ {
+  "liga": "NBA",
+  "tramo": "20–30%",
+  "juegos": 131,
+  "prob_media": 0.25265903808517126,
+  "frecuencia_real": 0.22900763358778625
+ },
+ {
+  "liga": "NBA",
+  "tramo": "30–40%",
+  "juegos": 192,
+  "prob_media": 0.35419934332736935,
+  "frecuencia_real": 0.328125
+ },
+ {
+  "liga": "NBA",
+  "tramo": "40–50%",
+  "juegos": 231,
+  "prob_media": 0.451019218916367,
+  "frecuencia_real": 0.49783549783549785
+ },
+ {
+  "liga": "NBA",
+  "tramo": "50–60%",
+  "juegos": 239,
+  "prob_media": 0.5542536902336103,
+  "frecuencia_real": 0.5439330543933054
+ },
+ {
+  "liga": "NBA",
+  "tramo": "60–70%",
+  "juegos": 251,
+  "prob_media": 0.6513392312437056,
+  "frecuencia_real": 0.649402390438247
+ },
+ {
+  "liga": "NBA",
+  "tramo": "70–80%",
+  "juegos": 222,
+  "prob_media": 0.7449204441971713,
+  "frecuencia_real": 0.7747747747747747
+ },
+ {
+  "liga": "NBA",
+  "tramo": "80–100%",
+  "juegos": 214,
+  "prob_media": 0.8532259930446225,
+  "frecuencia_real": 0.8551401869158879
+ },
+ {
+  "liga": "NFL",
+  "tramo": "0–20%",
+  "juegos": 12,
+  "prob_media": 0.17464011486037667,
+  "frecuencia_real": 0.08333333333333333
+ },
+ {
+  "liga": "NFL",
+  "tramo": "20–30%",
+  "juegos": 35,
+  "prob_media": 0.25050670219806737,
+  "frecuencia_real": 0.2
+ },
+ {
+  "liga": "NFL",
+  "tramo": "30–40%",
+  "juegos": 65,
+  "prob_media": 0.3582779080605121,
+  "frecuencia_real": 0.3384615384615385
+ },
+ {
+  "liga": "NFL",
+  "tramo": "40–50%",
+  "juegos": 65,
+  "prob_media": 0.44309105016967876,
+  "frecuencia_real": 0.38461538461538464
+ },
+ {
+  "liga": "NFL",
+  "tramo": "50–60%",
+  "juegos": 80,
+  "prob_media": 0.5526149258281408,
+  "frecuencia_real": 0.575
+ },
+ {
+  "liga": "NFL",
+  "tramo": "60–70%",
+  "juegos": 76,
+  "prob_media": 0.6460682950530914,
+  "frecuencia_real": 0.5789473684210527
+ },
+ {
+  "liga": "NFL",
+  "tramo": "70–80%",
+  "juegos": 67,
+  "prob_media": 0.7528643376906139,
+  "frecuencia_real": 0.7164179104477612
+ },
+ {
+  "liga": "NFL",
+  "tramo": "80–100%",
+  "juegos": 33,
+  "prob_media": 0.8559731791797859,
+  "frecuencia_real": 0.9090909090909091
+ },
+ {
+  "liga": "NHL",
+  "tramo": "20–30%",
+  "juegos": 9,
+  "prob_media": 0.28301881320347116,
+  "frecuencia_real": 0.1111111111111111
+ },
+ {
+  "liga": "NHL",
+  "tramo": "30–40%",
+  "juegos": 100,
+  "prob_media": 0.370576281015484,
+  "frecuencia_real": 0.38
+ },
+ {
+  "liga": "NHL",
+  "tramo": "40–50%",
+  "juegos": 509,
+  "prob_media": 0.4588624042056405,
+  "frecuencia_real": 0.45972495088408644
+ },
+ {
+  "liga": "NHL",
+  "tramo": "50–60%",
+  "juegos": 742,
+  "prob_media": 0.5503626237319211,
+  "frecuencia_real": 0.5094339622641509
+ },
+ {
+  "liga": "NHL",
+  "tramo": "60–70%",
+  "juegos": 346,
+  "prob_media": 0.6351049599254038,
+  "frecuencia_real": 0.6416184971098265
+ },
+ {
+  "liga": "NHL",
+  "tramo": "70–80%",
+  "juegos": 65,
+  "prob_media": 0.7267561062699455,
+  "frecuencia_real": 0.7538461538461538
+ },
+ {
+  "liga": "MLB",
+  "tramo": "20–30%",
+  "juegos": 3,
+  "prob_media": 0.2951094955915569,
+  "frecuencia_real": 0.0
+ },
+ {
+  "liga": "MLB",
+  "tramo": "30–40%",
+  "juegos": 81,
+  "prob_media": 0.3730243960550492,
+  "frecuencia_real": 0.2716049382716049
+ },
+ {
+  "liga": "MLB",
+  "tramo": "40–50%",
+  "juegos": 684,
+  "prob_media": 0.4605448538507547,
+  "frecuencia_real": 0.4605263157894737
+ },
+ {
+  "liga": "MLB",
+  "tramo": "50–60%",
+  "juegos": 1309,
+  "prob_media": 0.5469980830506038,
+  "frecuencia_real": 0.5446906035141329
+ },
+ {
+  "liga": "MLB",
+  "tramo": "60–70%",
+  "juegos": 372,
+  "prob_media": 0.6334205521288137,
+  "frecuencia_real": 0.6505376344086021
+ },
+ {
+  "liga": "MLB",
+  "tramo": "70–80%",
+  "juegos": 21,
+  "prob_media": 0.7186398762520559,
+  "frecuencia_real": 0.6190476190476191
+ },
+ {
+  "liga": "LMP",
+  "tramo": "30–40%",
+  "juegos": 19,
+  "prob_media": 0.38666183642929164,
+  "frecuencia_real": 0.42105263157894735
+ },
+ {
+  "liga": "LMP",
+  "tramo": "40–50%",
+  "juegos": 163,
+  "prob_media": 0.4601095155893141,
+  "frecuencia_real": 0.4294478527607362
+ },
+ {
+  "liga": "LMP",
+  "tramo": "50–60%",
+  "juegos": 264,
+  "prob_media": 0.5424094403979783,
+  "frecuencia_real": 0.5492424242424242
+ },
+ {
+  "liga": "LMP",
+  "tramo": "60–70%",
+  "juegos": 98,
+  "prob_media": 0.6335434701093678,
+  "frecuencia_real": 0.673469387755102
+ },
+ {
+  "liga": "LMB",
+  "tramo": "30–40%",
+  "juegos": 28,
+  "prob_media": 0.3792562095430093,
+  "frecuencia_real": 0.5
+ },
+ {
+  "liga": "LMB",
+  "tramo": "40–50%",
+  "juegos": 208,
+  "prob_media": 0.4625506087697717,
+  "frecuencia_real": 0.42788461538461536
+ },
+ {
+  "liga": "LMB",
+  "tramo": "50–60%",
+  "juegos": 565,
+  "prob_media": 0.5476802535548168,
+  "frecuencia_real": 0.5486725663716814
+ },
+ {
+  "liga": "LMB",
+  "tramo": "60–70%",
+  "juegos": 191,
+  "prob_media": 0.6331228728976553,
+  "frecuencia_real": 0.581151832460733
+ },
+ {
+  "liga": "LMB",
+  "tramo": "70–80%",
+  "juegos": 21,
+  "prob_media": 0.7148712999964415,
+  "frecuencia_real": 0.8571428571428571
+ },
+ {
+  "liga": "NCAAM",
+  "tramo": "0–20%",
+  "juegos": 85,
+  "prob_media": 0.14864722419649828,
+  "frecuencia_real": 0.10588235294117647
+ },
+ {
+  "liga": "NCAAM",
+  "tramo": "20–30%",
+  "juegos": 213,
+  "prob_media": 0.2616389041594233,
+  "frecuencia_real": 0.1643192488262911
+ },
+ {
+  "liga": "NCAAM",
+  "tramo": "30–40%",
+  "juegos": 407,
+  "prob_media": 0.3545320673280668,
+  "frecuencia_real": 0.36117936117936117
+ },
+ {
+  "liga": "NCAAM",
+  "tramo": "40–50%",
+  "juegos": 739,
+  "prob_media": 0.45186235320443763,
+  "frecuencia_real": 0.42760487144790255
+ },
+ {
+  "liga": "NCAAM",
+  "tramo": "50–60%",
+  "juegos": 909,
+  "prob_media": 0.5539423719790854,
+  "frecuencia_real": 0.5346534653465347
+ },
+ {
+  "liga": "NCAAM",
+  "tramo": "60–70%",
+  "juegos": 1190,
+  "prob_media": 0.6505490876141591,
+  "frecuencia_real": 0.6378151260504201
+ },
+ {
+  "liga": "NCAAM",
+  "tramo": "70–80%",
+  "juegos": 1287,
+  "prob_media": 0.7498553272928405,
+  "frecuencia_real": 0.7435897435897436
+ },
+ {
+  "liga": "NCAAM",
+  "tramo": "80–100%",
+  "juegos": 1698,
+  "prob_media": 0.8792971992404771,
+  "frecuencia_real": 0.9098939929328622
+ },
+ {
+  "liga": "NCAAW",
+  "tramo": "0–20%",
+  "juegos": 450,
+  "prob_media": 0.12729686551838873,
+  "frecuencia_real": 0.08666666666666667
+ },
+ {
+  "liga": "NCAAW",
+  "tramo": "20–30%",
+  "juegos": 405,
+  "prob_media": 0.252051127400677,
+  "frecuencia_real": 0.19506172839506172
+ },
+ {
+  "liga": "NCAAW",
+  "tramo": "30–40%",
+  "juegos": 570,
+  "prob_media": 0.35054012429105236,
+  "frecuencia_real": 0.36666666666666664
+ },
+ {
+  "liga": "NCAAW",
+  "tramo": "40–50%",
+  "juegos": 624,
+  "prob_media": 0.4530875137153737,
+  "frecuencia_real": 0.41346153846153844
+ },
+ {
+  "liga": "NCAAW",
+  "tramo": "50–60%",
+  "juegos": 756,
+  "prob_media": 0.55053338293371,
+  "frecuencia_real": 0.5251322751322751
+ },
+ {
+  "liga": "NCAAW",
+  "tramo": "60–70%",
+  "juegos": 858,
+  "prob_media": 0.6508420131738542,
+  "frecuencia_real": 0.6153846153846154
+ },
+ {
+  "liga": "NCAAW",
+  "tramo": "70–80%",
+  "juegos": 886,
+  "prob_media": 0.7508373975115362,
+  "frecuencia_real": 0.7866817155756207
+ },
+ {
+  "liga": "NCAAW",
+  "tramo": "80–100%",
+  "juegos": 1867,
+  "prob_media": 0.8960047756443824,
+  "frecuencia_real": 0.9384038564542047
+ }
+]

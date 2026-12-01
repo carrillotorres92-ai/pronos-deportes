@@ -1,0 +1,26 @@
+{
+ "nfl": {
+  "w_p": 0.85,
+  "w_m": 0.85,
+  "w_t": 0.85,
+  "nota": "Ajuste walk-forward 2024 -> óptimo 1.0 (el mercado de cierre domina); se usa 0.85 para conservar la señal propia del modelo con un costo mínimo en log loss (0.6106 vs 0.6098 en 2025-26)."
+ },
+ "nba": {
+  "w_p": 0.85,
+  "w_m": 0.85,
+  "w_t": 0.85,
+  "nota": "óptimo walk-forward 2025: 1.00/1.00/0.98; tope 0.85; prueba 1564 juegos: log loss modelo 0.6026, mercado 0.5744, mezcla 0.5758"
+ },
+ "nhl": {
+  "w_p": 0.85,
+  "w_m": 0.0,
+  "w_t": 0.346,
+  "nota": "óptimo walk-forward 2025: 1.00/0.00/0.35; tope 0.85; prueba 1763 juegos: log loss modelo 0.6836, mercado 0.6753, mezcla 0.6759"
+ },
+ "mlb": {
+  "w_p": 0.725,
+  "w_m": 0.0,
+  "w_t": 0.463,
+  "nota": "óptimo walk-forward 2025: 0.73/0.00/0.46; tope 0.85; prueba 2470 juegos: log loss modelo 0.6823, mercado 0.6790, mezcla 0.6791"
+ }
+}
