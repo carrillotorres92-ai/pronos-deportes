@@ -174,13 +174,13 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 2504,PV,Prairie View A&M,Prairie View A&M Panthers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2504.png
 2569,SCST,South Carolina State,South Carolina State Bulldogs,MEAC,Mid-Eastern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2569.png
 2065,BCU,Bethune-Cookman,Bethune-Cookman Wildcats,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2065.png
-2755,GRAM,Grambling,Grambling Tigers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2755.png
 2582,SOU,Southern,Southern Jaguars,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2582.png
 2640,TXSO,Texas Southern,Texas Southern Tigers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2640.png
 2428,NCCU,North Carolina Central,North Carolina Central Eagles,MEAC,Mid-Eastern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png
 50,FAMU,Florida A&M,Florida A&M Rattlers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/50.png
-2011,ALST,Alabama State,Alabama State Hornets,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2011.png
 2010,AAMU,Alabama A&M,Alabama A&M Bulldogs,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2010.png
+2755,GRAM,Grambling,Grambling Tigers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2755.png
+2011,ALST,Alabama State,Alabama State Hornets,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2011.png
 2169,DSU,Delaware State,Delaware State Hornets,MEAC,Mid-Eastern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2169.png
 2379,UMES,Maryland Eastern Shore,Maryland Eastern Shore Hawks,MEAC,Mid-Eastern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2379.png
 47,HOW,Howard,Howard Bison,MEAC,Mid-Eastern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/47.png
@@ -217,11 +217,9 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 57,FLA,Florida,Florida Gators,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/57.png
 153,UNC,North Carolina,North Carolina Tar Heels,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/153.png
 2400,MVSU,Mississippi Valley State,Mississippi Valley State Delta Devils,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2400.png
-62,HAW,Hawai'i,Hawai'i Rainbow Warriors,Mountain West,Mountain West Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/62.png
 96,UK,Kentucky,Kentucky Wildcats,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/96.png
 150,DUKE,Duke,Duke Blue Devils,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/150.png
 2296,JKST,Jackson State,Jackson State Tigers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png
-2439,UNLV,UNLV,UNLV Rebels,Mountain West,Mountain West Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png
 258,UVA,Virginia,Virginia Cavaliers,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/258.png
 97,LOU,Louisville,Louisville Cardinals,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/97.png
 59,GT,Georgia Tech,Georgia Tech Yellow Jackets,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/59.png
@@ -243,8 +241,8 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 2305,KU,Kansas,Kansas Jayhawks,Big 12,Big 12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2305.png
 2550,HALL,Seton Hall,Seton Hall Pirates,Big East,Big East Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2550.png
 238,VAN,Vanderbilt,Vanderbilt Commodores,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/238.png
-52,FSU,Florida State,Florida State Seminoles,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/52.png
 142,MIZ,Missouri,Missouri Tigers,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/142.png
+52,FSU,Florida State,Florida State Seminoles,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/52.png
 2166,DAV,Davidson,Davidson Wildcats,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2166.png
 163,PRIN,Princeton,Princeton Tigers,Ivy,Ivy League,https://a.espncdn.com/i/teamlogos/ncaa/500/163.png
 172,COR,Cornell,Cornell Big Red,Ivy,Ivy League,https://a.espncdn.com/i/teamlogos/ncaa/500/172.png
@@ -252,8 +250,8 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 2229,FIU,Florida International,Florida International Panthers,CUSA,Conference USA,https://a.espncdn.com/i/teamlogos/ncaa/500/2229.png
 48,DEL,Delaware,Delaware Blue Hens,CUSA,Conference USA,https://a.espncdn.com/i/teamlogos/ncaa/500/48.png
 2633,TENN,Tennessee,Tennessee Volunteers,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png
-2390,MIA,Miami,Miami Hurricanes,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png
 99,LSU,LSU,LSU Tigers,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/99.png
+2390,MIA,Miami,Miami Hurricanes,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png
 2184,DUQ,Duquesne,Duquesne Dukes,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2184.png
 43,YALE,Yale,Yale Bulldogs,Ivy,Ivy League,https://a.espncdn.com/i/teamlogos/ncaa/500/43.png
 159,DART,Dartmouth,Dartmouth Big Green,Ivy,Ivy League,https://a.espncdn.com/i/teamlogos/ncaa/500/159.png
@@ -276,16 +274,16 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 55,JXST,Jacksonville State,Jacksonville State Gamecocks,CUSA,Conference USA,https://a.espncdn.com/i/teamlogos/ncaa/500/55.png
 127,MSU,Michigan State,Michigan State Spartans,Big Ten,Big Ten Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/127.png
 275,WIS,Wisconsin,Wisconsin Badgers,Big Ten,Big Ten Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/275.png
+344,MSST,Mississippi State,Mississippi State Bulldogs,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/344.png
 2325,LAS,La Salle,La Salle Explorers,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2325.png
 2628,TCU,TCU,TCU Horned Frogs,Big 12,Big 12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2628.png
 24,STAN,Stanford,Stanford Cardinal,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/24.png
 2638,UTEP,UTEP,UTEP Miners,Mountain West,Mountain West Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2638.png
-344,MSST,Mississippi State,Mississippi State Bulldogs,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/344.png
+145,MISS,Ole Miss,Ole Miss Rebels,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/145.png
 2603,JOES,Saint Joseph's,Saint Joseph's Hawks,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2603.png
 2116,UCF,UCF,UCF Knights,Big 12,Big 12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2116.png
 25,CAL,California,California Golden Bears,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/25.png
 2005,AF,Air Force,Air Force Falcons,Mountain West,Mountain West Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2005.png
-145,MISS,Ole Miss,Ole Miss Rebels,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/145.png
 45,GW,George Washington,George Washington Revolutionaries,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/45.png
 2110,CARK,Central Arkansas,Central Arkansas Bears,UAC,United Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2110.png
 2350,LUC,Loyola Chicago,Loyola Chicago Ramblers,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2350.png
@@ -301,11 +299,11 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 30,USC,USC,USC Trojans,Big Ten,Big Ten Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/30.png
 154,WAKE,Wake Forest,Wake Forest Demon Deacons,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/154.png
 2,AUB,Auburn,Auburn Tigers,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2.png
-257,RICH,Richmond,Richmond Spiders,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/257.png
 2567,SMU,SMU,SMU Mustangs,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png
+257,RICH,Richmond,Richmond Spiders,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/257.png
 333,ALA,Alabama,Alabama Crimson Tide,SEC,Southeastern Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/333.png
-2230,FOR,Fordham,Fordham Rams,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2230.png
 221,PITT,Pittsburgh,Pittsburgh Panthers,ACC,Atlantic Coast Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/221.png
+2230,FOR,Fordham,Fordham Rams,A10,Atlantic 10 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2230.png
 204,ORST,Oregon State,Oregon State Beavers,Pac-12,Pac-12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/204.png
 278,FRES,Fresno State,Fresno State Bulldogs,Pac-12,Pac-12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/278.png
 2724,WICH,Wichita State,Wichita State Shockers,American,American Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png
@@ -346,6 +344,8 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 2483,ORE,Oregon,Oregon Ducks,Big Ten,Big Ten Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png
 21,SDSU,San Diego State,San Diego State Aztecs,Pac-12,Pac-12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/21.png
 68,BOIS,Boise State,Boise State Broncos,Pac-12,Pac-12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/68.png
+62,HAW,Hawai'i,Hawai'i Rainbow Warriors,Mountain West,Mountain West Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/62.png
+2439,UNLV,UNLV,UNLV Rebels,Mountain West,Mountain West Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png
 120,MD,Maryland,Maryland Terrapins,Big Ten,Big Ten Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/120.png
 77,NU,Northwestern,Northwestern Wildcats,Big Ten,Big Ten Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/77.png
 2636,UTSA,UTSA,UTSA Roadrunners,American,American Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2636.png
