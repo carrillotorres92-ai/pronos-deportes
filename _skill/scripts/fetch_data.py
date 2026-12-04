@@ -324,7 +324,8 @@ def fetch_nhl(n: int, file: str | None = None) -> pd.DataFrame:
         except Exception as e:
             print(f"  temporada {y}: sin datos ({e})", file=sys.stderr)
     if not frames:
-        raise RuntimeError("API de la NHL no disponible")
+        print("  API de la NHL no disponible: uso el archivo guardado + ESPN", file=sys.stderr)
+        return fetch_nhl_espn()
     d = pd.concat(frames, ignore_index=True)
     d = d[d["gameType"].isin([2, 3])]
     done = d["gameStateId"].isin([6, 7])
@@ -341,6 +342,61 @@ def fetch_nhl(n: int, file: str | None = None) -> pd.DataFrame:
                        for t in teams.values() if t["triCode"] in usados]).drop_duplicates("abr", keep="last")
     eq.to_csv(DATA_DIR / "NHL_equipos.csv", index=False)
     return finalize(df.drop_duplicates(subset=["date", "home", "away"]))
+
+
+# 4-dic-2026: api.nhle.com/stats/rest/en/game responde "Invalid filter" a cualquier consulta y api-web.nhle.com
+# no está permitido en la red del entorno. Respaldo: el NHL.csv guardado (trae el calendario de toda la temporada)
+# y el scoreboard de ESPN para los marcadores recientes y los próximos días.
+ESPN_NHL_FIX = {"NJ": "NJD", "SJ": "SJS", "LA": "LAK", "TB": "TBL", "UTAH": "UTA"}
+
+
+def fetch_nhl_espn(atras: int = 5, adelante: int = 14) -> pd.DataFrame:
+    p = data_path("nhl")
+    if not p.exists():
+        raise RuntimeError("API de la NHL no disponible y no hay NHL.csv guardado")
+    base = pd.read_csv(p)
+    base["date"] = pd.to_datetime(base["date"])
+    jugados = base[base["hp"].notna()]
+    desde = (jugados["date"].max().date() if len(jugados) else date.today()) - timedelta(days=atras)
+    rows, d = [], desde
+    while d <= date.today() + timedelta(days=adelante):
+        try:
+            js = get_json(ESPN.format(path="hockey/nhl", d=d.strftime("%Y%m%d")))
+        except Exception as e:
+            print(f"  ESPN NHL {d}: {e}", file=sys.stderr)
+            d += timedelta(days=1)
+            continue
+        for ev in js.get("events", []):
+            st = ev.get("season", {}).get("type", 2)
+            if st not in (2, 3):
+                continue
+            c = ev["competitions"][0]
+            t = {x["homeAway"]: x for x in c["competitors"]}
+            done = ev["status"]["type"].get("completed", False)
+            ab = lambda x: ESPN_NHL_FIX.get(x["team"]["abbreviation"], x["team"]["abbreviation"])
+            rows.append({"date": pd.Timestamp(d), "season": ev.get("season", {}).get("year"),
+                         "stype": "reg" if st == 2 else "post", "home": ab(t["home"]), "away": ab(t["away"]),
+                         "hp": float(t["home"]["score"]) if done else np.nan,
+                         "ap": float(t["away"]["score"]) if done else np.nan, "neutral": False,
+                         "ot": float(ev["status"].get("period", 3) > 3) if done else np.nan})
+        d += timedelta(days=1)
+    nuevos = pd.DataFrame(rows)
+    print(f"  ESPN: {len(nuevos)} juegos del {desde} al {date.today() + timedelta(days=adelante)} "
+          f"({int(nuevos['hp'].notna().sum()) if len(nuevos) else 0} con marcador)")
+    if len(nuevos):
+        desconocidos = (set(nuevos["home"]) | set(nuevos["away"])) - (set(base["home"]) | set(base["away"]))
+        if desconocidos:
+            print(f"  aviso: abreviaturas de ESPN sin equivalencia: {sorted(desconocidos)}", file=sys.stderr)
+        clave = lambda x: x["date"].dt.strftime("%Y-%m-%d") + "|" + x["home"] + "|" + x["away"]
+        nuevos.index = clave(nuevos)
+        base.index = clave(base)
+        comunes = base.index.intersection(nuevos.index)
+        for col in ("hp", "ap", "ot", "stype"):
+            base.loc[comunes, col] = nuevos.loc[comunes, col].where(nuevos.loc[comunes, col].notna(), base.loc[comunes, col])
+        # juegos reprogramados o que no estaban en el calendario guardado
+        extra = nuevos.loc[nuevos.index.difference(base.index)]
+        base = pd.concat([base, extra], ignore_index=True)
+    return finalize(base.reset_index(drop=True).drop_duplicates(subset=["date", "home", "away"], keep="last"))
 
 
 # --------------------------- LMP (Liga Mexicana del Pacífico) --------------------------- #
