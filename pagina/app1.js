@@ -109,7 +109,7 @@ window.LX = (() => {
 
 // ---------------- navegación ----------------
 (() => {
-  const SECS = ['partidos', 'recomendaciones', 'analisis', 'resultados', 'posiciones', 'temporada', 'calibracion'];
+  const SECS = ['partidos', 'recomendaciones', 'jugadores', 'analisis', 'resultados', 'posiciones', 'temporada', 'calibracion'];
   const h = location.hash.slice(1);
   if (SECS.includes(h)) dash.setParams({ sec: h });
   else if (['nba', 'nfl', 'nhl', 'mlb', 'lmp', 'lmb', 'ncaam', 'ncaaw'].includes(h)) dash.setParams({ sec: 'partidos', liga: h.toUpperCase() });
@@ -168,7 +168,7 @@ window.LX = (() => {
   ligaVal('t-sims', 'ligas', 'sims', (v) => F.int(Number(v)));
   ligaVal('t-rest', 'ligas', 'juegos_restantes', (v) => F.int(Number(v)));
   ligaVal('t-unidad', 'ligas', 'unidad', String);
-  const fmtF = { acierto_modelo: F.pct1, ll_modelo: F.dec3, ll_base: F.dec3, ll_mercado: F.dec3, acierto_ats: F.pct1, err_margen: F.dec, juegos: F.int, rec_acierto: F.pct1, rec_prob_media: F.pct1 };
+  const fmtF = { acierto_modelo: F.pct1, ll_modelo: F.dec3, ll_base: F.dec3, ll_mercado: F.dec3, acierto_ats: F.pct1, err_margen: F.dec, juegos: F.int, rec_acierto: F.pct1, rec_prob_media: F.pct1, ac_acierto: F.pct1, ac_prob_media: F.pct1 };
   dash.draw('f', (n) => {
     const r = ligaRow('fiabilidad');
     const k = n.dataset.k;

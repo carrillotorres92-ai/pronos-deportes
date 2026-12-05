@@ -363,7 +363,13 @@ def probar(ligas):
             bins = pd.cut(p, [0, .3, .4, .5, .6, .7, 1])
             cal = pd.DataFrame({"p": p, "y": hit}).groupby(bins, observed=True).agg(p=("p", "mean"), y=("y", "mean"), n=("y", "size"))
             ll = float(-np.mean(hit * np.log(np.clip(p, 1e-4, 1)) + (1 - hit) * np.log(np.clip(1 - p, 1e-4, 1))))
-            out[k] = dict(alfa=round(float(alfa), 3), **par, mae=round(mae(alfa), 3),
+            # calibración del lado favorito (la opción de 50 % o más), para el tablero
+            pf, yf = np.maximum(p, 1 - p), np.where(p >= .5, hit, 1 - hit)
+            tb = pd.cut(pf, [.5, .6, .7, .8, .9, 1.0], include_lowest=True)
+            cal_f = [dict(tramo=f"{int(round(b.left * 100))}–{int(round(b.right * 100))}%", n=int(len(x)),
+                          p=round(float(x.p.mean()), 4), y=round(float(x.y.mean()), 4))
+                     for b, x in pd.DataFrame({"p": pf, "y": yf}).groupby(tb, observed=True) if len(x) >= 30]
+            out[k] = dict(alfa=round(float(alfa), 3), **par, mae=round(mae(alfa), 3), cal=cal_f,
                           mae_prom_temporada=round(float(np.abs(naive - yy).mean()), 3), n=int(sel.sum()),
                           logloss=round(ll, 4))
             print(f"{s.upper()} {k:5s} n={int(sel.sum()):6d} alfa={alfa:.2f} {par} MAE {mae(alfa):.2f} "
@@ -488,16 +494,17 @@ class Props:
                         lines = [linea_de(dist, mu[k], par)]
                     for L in lines:
                         po = pr_mas(dist, mu[k], L, par)
-                        base = float((hj[k] > L).mean())
+                        hv = hj[k].dropna() if k in hj else hj.iloc[:0, 0]   # sin dato (stat nueva) no cuenta como «no pasó»
+                        base = float((hv > L).mean()) if len(hv) >= 5 else None
                         grupo = f"Jugador · {lab}"
                         cod = f"jp:{s}:{pid}:{k}:{L:g}"
                         proy = f"{mu[k]:.1f}" if dist == "norm" or mu[k] >= 3 else f"{mu[k]:.2f}"
                         if L == 0.5 and k in ("g", "td"):
                             rows.append((grupo, f"{nombre} ({eq}) anota · prom. {proy}", cod + ":O", po, base))
-                            rows.append((grupo, f"{nombre} ({eq}) no anota", cod + ":U", 1 - po, 1 - base))
+                            rows.append((grupo, f"{nombre} ({eq}) no anota", cod + ":U", 1 - po, None if base is None else 1 - base))
                         else:
                             rows.append((grupo, f"{nombre} ({eq}): más de {L:g} {uni} · proy. {proy}", cod + ":O", po, base))
-                            rows.append((grupo, f"{nombre} ({eq}): menos de {L:g} {uni}", cod + ":U", 1 - po, 1 - base))
+                            rows.append((grupo, f"{nombre} ({eq}): menos de {L:g} {uni}", cod + ":U", 1 - po, None if base is None else 1 - base))
         return rows
 
 

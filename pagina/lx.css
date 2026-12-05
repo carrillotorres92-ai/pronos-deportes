@@ -292,3 +292,12 @@ span.lx-crest { border-radius: 50%; background: var(--lx-mint-2); border: 1px so
 .lx-ana-txt .lect dd { padding: 8px 12px; border-radius: 12px; background: var(--lx-mint-2); border: 1px solid var(--lx-mint); }
 .lx-ana-txt .risk dt { color: var(--lx-red); }
 @media (max-width: 560px) { .lx-ana-txt div { grid-template-columns: 1fr; gap: 2px; } }
+/* alta confianza y jugadores (5-dic-2026) */
+.lx-ac { display: flex; align-items: center; gap: var(--cds-gap-md); flex-wrap: wrap; margin-top: var(--cds-gap-sm); }
+.lx-ac > b { font-size: 1.6rem; color: var(--lx-green); font-variant-numeric: tabular-nums; }
+.lx-ac > div { display: grid; gap: 2px; flex: 1 1 14rem; min-width: 0; }
+.lx-ac small, .lx-table td small { display: block; color: var(--lx-mute); font-size: var(--lx-fs-cap); }
+.lx-jbtns { white-space: nowrap; }
+.lx-jbtns .lx-btn + .lx-btn { margin-left: var(--cds-gap-xs); }
+.lx-controls [aria-pressed="true"] { background: var(--lx-mint-2); border-color: var(--lx-green-2); }
+input.lx-select { min-width: 10rem; }

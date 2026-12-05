@@ -7,6 +7,7 @@
     <p class="lx-take" data-sec-only="partidos temporada" data-liga-only="MLB" hidden>Temporada baja: la temporada <b data-draw="t-temp" data-source="ligas" data-field="temporada">—</b> terminó el <b data-draw="t-ult" data-source="ligas" data-field="ultimo_jugado">—</b> y <b data-draw="t-camp" data-source="ligas" data-field="campeon">—</b> ganó la Serie Mundial <b data-draw="t-serie" data-source="ligas" data-field="serie_final">—</b>. No hay juegos que pronosticar hasta la primavera.</p>
     <p class="lx-take" data-sec-only="partidos temporada" data-liga-only="LMB" data-temp="baja" hidden>Temporada baja: la temporada <b data-draw="t-temp" data-source="ligas" data-field="temporada">—</b> terminó el <b data-draw="t-ult" data-source="ligas" data-field="ultimo_jugado">—</b> y <b data-draw="t-camp" data-source="ligas" data-field="campeon">—</b> ganó la Serie del Rey <b data-draw="t-serie" data-source="ligas" data-field="serie_final">—</b>. No hay juegos que pronosticar hasta abril.</p>
     <p class="lx-take" data-sec-only="recomendaciones" hidden>Una recomendación por juego de la próxima semana en la NBA, la NFL, la NHL y la Liga Mexicana del Pacífico (en la NCAA, de los próximos tres días), y tu propia lista con cualquier opción del modelo. Probabilidades, no certezas.</p>
+    <p class="lx-take" data-sec-only="jugadores" hidden>Todas las opciones por jugador de la NBA, la NHL y la NFL en una sola tabla: la línea, lo que proyecta el modelo y la probabilidad de que pase de ella o se quede abajo. Probabilidades, no certezas.</p>
     <p class="lx-take" data-sec-only="analisis" hidden>Análisis juego a juego con contexto: tabla y racha, descanso, bajas publicadas, lo que dice el modelo y qué puede romper el pronóstico.</p>
     <p class="lx-take" data-sec-only="resultados" data-res-only="dia" hidden>Lo que pronosticamos y lo que pasó en los juegos de ayer.</p>
     <p class="lx-take" data-sec-only="resultados" data-res-only="semana" hidden>Lo que pronosticamos y lo que pasó en los juegos de la semana anterior, de lunes a domingo.</p>
@@ -15,6 +16,7 @@
     <nav class="lx-tabs lx-main-tabs" role="tablist" aria-label="Sección">
       <button class="lx-tab" type="button" role="tab" id="tab-partidos" data-sec="partidos">Partidos</button>
       <button class="lx-tab" type="button" role="tab" id="tab-recomendaciones" data-sec="recomendaciones">Recomendaciones</button>
+      <button class="lx-tab" type="button" role="tab" id="tab-jugadores" data-sec="jugadores">Jugadores</button>
       <button class="lx-tab" type="button" role="tab" id="tab-analisis" data-sec="analisis">Análisis</button>
       <button class="lx-tab" type="button" role="tab" id="tab-resultados" data-sec="resultados">Resultados</button>
       <button class="lx-tab" type="button" role="tab" id="tab-posiciones" data-sec="posiciones">Posiciones</button>
@@ -52,6 +54,8 @@
         <div class="lx-kpi"><span class="ic">#</span><b data-draw="f" data-k="juegos" data-source="fiabilidad">—</b><span>juegos evaluados</span></div>
         <div class="lx-kpi"><span class="ic">★</span><b data-draw="f" data-k="rec_acierto" data-source="fiabilidad">—</b><span>recomendación acertada</span></div>
         <div class="lx-kpi"><span class="ic">%</span><b data-draw="f" data-k="rec_prob_media" data-source="fiabilidad">—</b><span>acierto que prometía la recomendación</span></div>
+        <div class="lx-kpi" data-liga-only="NBA NFL NHL MLB NCAAM NCAAW"><span class="ic">▲</span><b data-draw="f" data-k="ac_acierto" data-source="fiabilidad">—</b><span>alta confianza acertada</span></div>
+        <div class="lx-kpi" data-liga-only="NBA NFL NHL MLB NCAAM NCAAW"><span class="ic">%</span><b data-draw="f" data-k="ac_prob_media" data-source="fiabilidad">—</b><span>acierto que prometía la alta confianza</span></div>
       </div>
     </details>
   </section>
@@ -79,6 +83,7 @@
     </section>
     <div class="lx-detail" id="detalle">
       <section class="lx-card lx-hero" id="partido" data-draw="hero" data-source="juegos">—</section>
+      <section class="lx-card" id="alta-confianza" data-draw="d-ac" data-source="juegos">—</section>
       <div class="lx-grid">
         <section class="lx-card" id="resultado">
           <h3>Quién gana</h3>
@@ -147,6 +152,30 @@
 
   <!-- ============ RECOMENDACIONES ============ -->
   <section class="lx-combos" data-sec-only="recomendaciones" hidden id="pronosticos">
+    <section class="lx-card" id="alta-confianza-lista">
+      <h2>Alta confianza</h2>
+      <p class="lx-note">Una selección por juego con 80% a 90% de probabilidad: la que más supera lo típico de su liga en ese mercado. Entran ganador, hándicap, totales, puntos o goles por equipo, margen, resultado en tiempo regular, doble oportunidad y ambos anotan; no entran las opciones por jugador ni la LMP y la LMB, que en la prueba cumplieron de menos. Acertar mucho paga poco: la cuota justa ronda 1.18, y la casa paga algo menos por su margen. Es un nivel para quien busca certeza, no ganancia.</p>
+      <div class="lx-controls">
+        <label>Liga<select class="lx-select" data-draw="sel-acliga" data-source="juegos" aria-label="Liga de alta confianza"></select></label>
+        <label>Fecha<select class="lx-select" data-draw="sel-acfecha" data-source="juegos" aria-label="Fecha de alta confianza"></select></label>
+      </div>
+      <div class="lx-table-wrap">
+        <table class="lx-table" data-source="juegos" data-row-key="id">
+          <thead><tr><th data-field="partido">Partido</th><th data-field="ac_mercado">Selección</th><th class="num" data-field="ac_prob">Prob.</th><th class="num" data-field="ac_base">Típico</th><th class="num">Cuota justa</th><th>Mi lista</th></tr></thead>
+          <tbody data-draw="ac" data-source="juegos"></tbody>
+        </table>
+      </div>
+      <details class="lx-fold">
+        <summary><h3>Cómo le fue en la prueba</h3></summary>
+        <p class="lx-note">Prueba sin mirar el futuro desde noviembre de 2024: cada semana el modelo se reentrena solo con juegos anteriores y se elige la selección con la misma regla. La regla se definió con la primera mitad de los juegos y se comprobó en la segunda. Cobertura: juegos que tuvieron selección.</p>
+        <div class="lx-table-wrap">
+          <table class="lx-table" data-source="fiabilidad" data-row-key="liga">
+            <thead><tr><th data-field="liga">Liga</th><th class="num" data-field="ac_juegos">Selecciones</th><th class="num" data-field="ac_cobertura">Cobertura</th><th class="num" data-field="ac_prob_media">Prometido</th><th class="num" data-field="ac_acierto">Real</th><th class="num">Diferencia</th></tr></thead>
+            <tbody data-draw="ac-prueba" data-source="fiabilidad"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
     <section class="lx-card" id="recomendaciones">
       <h2>Recomendación por partido</h2>
       <p class="lx-note">Una selección por juego: entre las que tienen de <b data-draw="k-rmin">—</b> a <b data-draw="k-rmax">—</b> de probabilidad, la que más se aparta de lo típico en su liga (columna «Típico», la frecuencia histórica de esa selección). Mercados: ganador, hándicap, total de puntos y puntos por equipo. El modelo no le gana al mercado en las pruebas: es una referencia, no una invitación a apostar. Si apuestas, hazlo con montos que puedas perder.</p>
@@ -183,6 +212,33 @@
       </div>
       <div class="lx-controls"><button type="button" class="lx-btn" id="lx-vaciar">Vaciar lista</button></div>
     </section>
+  </section>
+
+  <!-- ============ JUGADORES ============ -->
+  <section class="lx-card" data-sec-only="jugadores" hidden id="jugadores">
+    <h2>Opciones por jugador</h2>
+    <p class="lx-note">Proyección del modelo con los últimos juegos de cada jugador (con más peso a lo reciente), los minutos que suele jugar en la NBA y lo que se espera que anote su equipo. Fuera quedan los que el reporte de lesiones de ESPN da como baja o duda seria. La línea es la más cercana a su mediana, así que casi todo ronda 50%: lo interesante es dónde el modelo se aparta. «Típico»: cuántas veces pasó de esa línea en sus últimos 20 juegos. En negritas, el lado más probable. Las probabilidades se calibraron con la temporada completa más reciente (ver Calibración).</p>
+    <div class="lx-controls">
+      <label>Liga<select class="lx-select" data-draw="sel-jliga" data-source="mercados" aria-label="Liga"></select></label>
+      <label>Fecha<select class="lx-select" data-draw="sel-jfecha" data-source="mercados" aria-label="Fecha"></select></label>
+      <label>Estadística<select class="lx-select" data-draw="sel-jstat" data-source="mercados" aria-label="Estadística"></select></label>
+      <label>Juego<select class="lx-select" data-draw="sel-jjuego" data-source="mercados" aria-label="Juego"></select></label>
+      <label>Jugador o equipo<input class="lx-select" id="lx-jq" type="search" placeholder="Buscar…" aria-label="Buscar jugador o equipo"></label>
+    </div>
+    <div class="lx-controls" data-draw="jug-orden" data-source="mercados">
+      <span class="lx-note">Ordenar:</span>
+      <button type="button" class="lx-btn" data-jorden="prob">Más probable</button>
+      <button type="button" class="lx-btn" data-jorden="ventaja">Más lejos de su típico</button>
+      <button type="button" class="lx-btn" data-jorden="jugador">Por jugador</button>
+    </div>
+    <p class="lx-note" data-draw="jug-nota" data-source="mercados">—</p>
+    <div class="lx-table-wrap">
+      <table class="lx-table" data-source="mercados" data-row-key="sel">
+        <thead><tr><th data-field="mercado">Jugador</th><th data-field="partido">Juego</th><th data-field="grupo">Estadística</th><th class="num">Línea</th><th class="num">Proyección</th><th class="num" data-field="prob">Más</th><th class="num" data-field="prob">Menos</th><th class="num" data-field="base">Típico</th><th class="num">Cuota justa</th><th>Mi lista</th></tr></thead>
+        <tbody data-draw="jug-tabla" data-source="mercados"></tbody>
+      </table>
+    </div>
+    <p class="lx-note">Lo que agregues aquí aparece en «Mi lista» de Recomendaciones. Dos opciones del mismo juego no son independientes: el producto de sus probabilidades no es la probabilidad real de acertar ambas.</p>
   </section>
 
   <!-- ============ ANÁLISIS ============ -->
@@ -293,11 +349,22 @@
       <h3>Por liga</h3>
       <div class="lx-table-wrap">
         <table class="lx-table" data-source="fiabilidad" data-row-key="liga">
-          <thead><tr><th data-field="liga">Liga</th><th class="num" data-field="juegos">Juegos</th><th class="num" data-field="acierto_modelo">Acierto</th><th class="num" data-field="ll_modelo">Log loss</th><th class="num" data-field="ll_base">Línea base</th><th class="num" data-field="ll_mercado">Mercado</th><th class="num" data-field="brier_modelo">Brier</th><th class="num" data-field="err_margen">Error margen</th><th class="num" data-field="err_total">Error total</th><th class="num" data-field="acierto_ats">ATS</th><th class="num" data-field="acierto_ou">Más/menos</th><th class="num" data-field="rec_acierto">Recom. real</th><th class="num" data-field="rec_prob_media">Recom. prevista</th></tr></thead>
+          <thead><tr><th data-field="liga">Liga</th><th class="num" data-field="juegos">Juegos</th><th class="num" data-field="acierto_modelo">Acierto</th><th class="num" data-field="ll_modelo">Log loss</th><th class="num" data-field="ll_base">Línea base</th><th class="num" data-field="ll_mercado">Mercado</th><th class="num" data-field="brier_modelo">Brier</th><th class="num" data-field="err_margen">Error margen</th><th class="num" data-field="err_total">Error total</th><th class="num" data-field="acierto_ats">ATS</th><th class="num" data-field="acierto_ou">Más/menos</th><th class="num" data-field="rec_acierto">Recom. real</th><th class="num" data-field="rec_prob_media">Recom. prevista</th><th class="num" data-field="ac_acierto">Alta conf. real</th><th class="num" data-field="ac_prob_media">Alta conf. prevista</th></tr></thead>
           <tbody data-draw="cal-tabla" data-source="fiabilidad"></tbody>
         </table>
       </div>
       <p class="lx-note">ATS: acierto del lado que el modelo prefiere contra el spread de cierre (NFL y NBA); con el momio estándar hace falta acertar más de la mitad para no perder.</p>
+    </section>
+    <section class="lx-card" id="calibracion-mercados">
+      <h3>Por mercado</h3>
+      <p class="lx-note">Cada mercado, por tramo de probabilidad del lado favorito (la opción de 50% o más): lo que prometía el modelo frente a lo que pasó. Mercados de equipo: prueba sin mirar el futuro desde noviembre de 2024 (cada semana el modelo se reentrena solo con juegos anteriores). Por jugador: la temporada completa más reciente. En verde, tramos que cumplieron 3 puntos o más de lo prometido; en rojo, los que cumplieron de menos (con 100 opciones o más). Se corrigen las probabilidades solo donde la corrección mejoró fuera de muestra: total de carreras en MLB y LMP y marcador exacto en la NHL. Se recalcula cada lunes.</p>
+      <div class="lx-controls"><label>Liga<select class="lx-select" data-draw="sel-cmliga" data-source="calibracion_mercados" aria-label="Liga de la calibración por mercado"></select></label></div>
+      <div class="lx-table-wrap">
+        <table class="lx-table" data-source="calibracion_mercados" data-row-key="liga,grupo,tramo">
+          <thead><tr><th data-field="grupo">Mercado</th><th data-field="tramo">Tramo</th><th class="num" data-field="opciones">Opciones</th><th class="num" data-field="prob_media">Prometido</th><th class="num" data-field="frecuencia_real">Real</th><th class="num" data-field="diferencia">Diferencia</th></tr></thead>
+          <tbody data-draw="calm-tabla" data-source="calibracion_mercados"></tbody>
+        </table>
+      </div>
     </section>
   </section>
 
@@ -308,6 +375,8 @@
       <dt>Ataque y defensa</dt><dd>Puntos, goles o carreras que anota y permite cada equipo frente al promedio, con más peso a lo reciente; incluye descanso y, en MLB, el abridor.</dd>
       <dt>Marcador y opciones</dt><dd>El margen y el total siguen una distribución normal con la dispersión de cada liga (en MLB, LMP, LMB y NHL, binomial negativa por equipo); de ahí salen hándicaps, totales, puntos por equipo y escenarios.</dd>
       <dt>Mercado</dt><dd>En NFL, NBA, NHL y MLB la probabilidad del modelo se mezcla con la del momio sin el margen de la casa, y el total con la línea de más/menos (en NFL y NBA también el margen con el spread). El peso de cada uno se ajustó con la temporada anterior sin mirar la siguiente; el mercado pesa mucho porque ve lo que el modelo no: lesiones, descansos, abridores y porteros. Los momios de NBA, NHL y MLB son los de ESPN, que suelen salir el mismo día del juego: antes de eso el pronóstico es solo del modelo.</dd>
+      <dt>Alta confianza</dt><dd>Una selección por juego de 80% a 90% que supere la frecuencia de su liga en ese mercado; gana la que más se aparta. Sin opciones por jugador, LMP ni LMB.</dd>
+      <dt>Opciones por jugador</dt><dd>Promedio con peso a lo reciente de cada jugador, encogido hacia el promedio de su posición si tiene pocos juegos; en la NBA, por minuto y por los minutos que suele jugar. Se ajusta por los puntos que se espera que anote su equipo. Binomial negativa con la dispersión medida en la temporada anterior.</dd>
       <dt>Recomendación</dt><dd>Entre las opciones de cada juego con probabilidad moderadamente alta, la que más supera su frecuencia histórica en la liga.</dd>
       <dt>Proyección</dt><dd>Monte Carlo del resto del calendario y de los playoffs con su formato (NBA y NFL).</dd>
       <dt>NHL</dt><dd>Goles con binomial negativa por equipo, ventaja de local y cansancio por jugar dos días seguidos; ajustado con la temporada 2025-26. Sin simulación de la temporada todavía.</dd>
@@ -321,3 +390,4 @@
 </div>
 <script src="app1.js"></script>
 <script src="app2.js"></script>
+<script src="app3.js"></script>

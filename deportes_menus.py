@@ -30,6 +30,7 @@ from common import american_to_decimal, cfg, load, no_vig, norm_txt, played, tea
 from models import Elo, Outcome, Ratings, ensemble  # noqa: E402
 from teams import tabla  # noqa: E402
 from deportes_export import DEPORTES, DIAS_NCAA, GOLES, MLB_DIV, NBA_ESTE, NCAA, NFL_DIV, NHL_DIV, conf_div  # noqa: E402
+import confianza  # noqa: E402
 import jugadores  # noqa: E402
 import motivacion  # noqa: E402
 import nucleo  # noqa: E402
@@ -43,6 +44,38 @@ ESPN = {"nba": "basketball/nba", "nfl": "football/nfl", "mlb": "baseball/mlb", "
 SB_EXTRA = {"ncaam": "&groups=50&limit=500", "ncaaw": "&groups=50&limit=500"}
 UA = {"User-Agent": "Mozilla/5.0 (pronosticos-dashboard)"}
 VERDE, AMBAR = "#13624f", "#d9932b"
+# correcciones de calibración por liga y mercado (calibracion_mercados.py, walk-forward de deportes_wf.py)
+CORR_F = AQUI / "_calib" / "correcciones.json"
+CORR = ({} if os.environ.get("DEPORTES_SIN_CORRECCION") or not CORR_F.exists()
+        else json.loads(CORR_F.read_text(encoding="utf-8")).get("ligas", {}))
+
+
+def lado(code):
+    """+1 para el primer lado de un par (local, más, sí, par), −1 para el otro y 0 si no forma par: así la
+    corrección conserva que las dos opciones sumen 1."""
+    k = code.split(":")
+    if k[0] in ("ml", "hc", "r3", "ot", "ba", "pi"):
+        return 1 if k[1] in ("L", "S", "P") else -1
+    if k[0] == "tot":
+        return 1 if k[1] == "O" else -1
+    if k[0] in ("pts", "eq"):
+        return 1 if k[2] == "O" else -1
+    return 0
+
+
+def corregir_filas(s, rows):
+    """q = sigmoide(a·logit(p) + lado·b) en los mercados donde la corrección mejoró fuera de muestra."""
+    c = CORR.get(LIGA[s]) or {}
+    if not c:
+        return rows
+    for r in rows:
+        ab = c.get(r["grupo"])
+        if not ab or r["prob"] is None:
+            continue
+        p = min(max(float(r["prob"]), 1e-4), 1 - 1e-4)
+        sg = lado(r["code"]) or 1
+        r["prob"] = float(1 / (1 + math.exp(-(ab[0] * math.log(p / (1 - p)) + sg * ab[1]))))
+    return rows
 
 
 def r4(x, nd=4):
@@ -226,6 +259,43 @@ def acierto(code, hp, ap):
     if k[0] == "mg":
         x = m if k[1] == "L" else -m
         return int(float(k[2]) <= x <= float(k[3]))
+
+
+def acierto_todo(code, hp, ap, ot=None):
+    """Como acierto(), también para los mercados extra de NFL y NHL; None si no se puede saber
+    (push, o falta saber si hubo prórroga)."""
+    k = code.split(":")
+    if k[0] in ("ml", "hc", "tot", "pts", "mg"):
+        return acierto(code, hp, ap)
+    m, t = hp - ap, hp + ap
+    if k[0] == "r3":      # al final del tiempo regular: si hubo prórroga, era empate
+        if ot is None:
+            return None
+        return int(ot) if k[1] == "E" else int(not ot and (m > 0 if k[1] == "L" else m < 0))
+    if k[0] == "ot":
+        return None if ot is None else int(ot) if k[1] == "S" else int(not ot)
+    if k[0] == "dc":
+        if ot is None:
+            return None
+        return int(not ot) if k[1] == "LV" else int(ot or (m > 0 if k[1] == "LE" else m < 0))
+    if k[0] == "ba":
+        return int(hp > 0 and ap > 0) if k[1] == "S" else int(hp == 0 or ap == 0)
+    if k[0] == "eq":
+        x, N = (hp if k[1] == "L" else ap), float(k[3])
+        return int(x > N) if k[2] == "O" else int(x < N)
+    if k[0] == "wt":
+        L = float(k[3])
+        return int((m > 0 if k[1] == "L" else m < 0) and (t > L if k[2] == "O" else t < L))
+    if k[0] == "pi":
+        return int(t % 2 == 0) if k[1] == "P" else int(t % 2 == 1)
+    if k[0] == "cs":
+        return int(hp == int(k[1]) and ap == int(k[2]))
+    return None
+
+
+def prorroga(g):
+    v = pd.to_numeric(getattr(g, "ot", None), errors="coerce")
+    return None if pd.isna(v) else bool(v)
 
 
 def half(x):
@@ -481,12 +551,16 @@ def resultados(s, full, desde, hasta, etiqueta, reg, w):
                 continue
             vistos.add(gid)
             p, mh, ma, o, rows, rec = evaluar(s, g, rm, el, w, B, est)
+            corregir_filas(s, rows)
+            ac = confianza.elegir(rows, LIGA[s])
             H, A = team_label(g.home, s), team_label(g.away, s)
             pub = reg.get(gid)
             recons = pub is None
             if pub is not None:
                 p, mh, ma = float(pub["p_local"]), float(pub["pts_local"]), float(pub["pts_visita"])
                 rec = dict(code=pub["rec_code"], mercado=pub["rec_mercado"], prob=float(pub["rec_prob"])) if isinstance(pub["rec_code"], str) else None
+                ac = (dict(code=pub["ac_code"], mercado=pub["ac_mercado"], prob=float(pub["ac_prob"]))
+                      if isinstance(pub.get("ac_code"), str) else None)   # antes del 5-dic-2026 no se publicaba
             fav_l = p >= .5
             real_l = g.hp > g.ap
             row = dict(id=gid, liga=LIGA[s], fecha=f"{g.date:%Y-%m-%d}", semana=etiqueta, partido=f"{A} @ {H}", local=H, visitante=A,
@@ -495,6 +569,8 @@ def resultados(s, full, desde, hasta, etiqueta, reg, w):
                        total_previsto=r4(mh + ma, 1), total_real=int(g.hp + g.ap), margen_previsto=r4(mh - ma, 1), margen_real=int(g.hp - g.ap),
                        rec_mercado=rec["mercado"] if rec else None, rec_prob=r4(rec["prob"]) if rec else None,
                        rec_acierto=acierto(rec["code"], g.hp, g.ap) if rec else None,
+                       ac_mercado=ac["mercado"] if ac else None, ac_prob=r4(ac["prob"]) if ac else None,
+                       ac_acierto=acierto_todo(ac["code"], g.hp, g.ap, prorroga(g)) if ac else None,
                        ats_pick=None, ats_acierto=None, reconstruido=recons)
             if pd.notna(g.spread):
                 pick_l = (mh - ma) > -g.spread
@@ -519,6 +595,7 @@ def main():
     reg = pd.read_csv(REG) if REG.exists() else pd.DataFrame(columns=["id"])
     reg_prev = {r["id"]: r for r in reg.to_dict("records")}
     mercados, pos, dia, semana, nuevos, logo_rows = [], [], [], [], [], []
+    ac_tarde = {}
     ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for s in DEPORTES:
         c = cfg(s)
@@ -548,6 +625,8 @@ def main():
                 continue
             gid = f"{LIGA[s].lower()}-{g.date:%Y%m%d}-{g.away}-{g.home}".lower()
             p, mh, ma, o, rows, rec = evaluar(s, g, rm, el, w, B, est)
+            corregir_filas(s, rows)
+            ac = confianza.elegir(rows, LIGA[s])
             H, A = team_label(g.home, s), team_label(g.away, s)
             for r in rows:
                 mercados.append(dict(sel=f"{gid}|{r['code']}", id=gid, liga=LIGA[s], fecha=f"{g.date:%Y-%m-%d}",
@@ -567,11 +646,19 @@ def main():
                     j["inicio"] = hrs.get((f"{g.date:%Y-%m-%d}", g.home, g.away))
                     j["rec_mercado"] = rec["mercado"] if rec else None
                     j["rec_prob"] = r4(rec["prob"]) if rec else None
+                    j["ac_sel"] = f"{gid}|{ac['code']}" if ac else None     # «Alta confianza» (confianza.py)
+                    j["ac_mercado"] = ac["mercado"] if ac else None
+                    j["ac_grupo"] = ac["grupo"] if ac else None
+                    j["ac_prob"] = r4(ac["prob"]) if ac else None
+                    j["ac_base"] = r4(ac["base"]) if ac else None
+            if gid in reg_prev and ac and not isinstance(reg_prev[gid].get("ac_code"), str):
+                ac_tarde[gid] = (ac["code"], ac["mercado"], r4(ac["prob"]))   # juego registrado antes de que hubiera «Alta confianza»
             if gid not in reg_prev:
                 nuevos.append(dict(id=gid, liga=LIGA[s], fecha=f"{g.date:%Y-%m-%d}", local=H, visitante=A, p_local=r4(p),
                                    pts_local=r4(mh, 2), pts_visita=r4(ma, 2), rec_code=rec["code"] if rec else None,
                                    rec_mercado=rec["mercado"] if rec else None, rec_prob=r4(rec["prob"]) if rec else None,
-                                   publicado=ahora))
+                                   ac_code=ac["code"] if ac else None, ac_mercado=ac["mercado"] if ac else None,
+                                   ac_prob=r4(ac["prob"]) if ac else None, publicado=ahora))
         pos += posiciones(s, dfp)
         dia += resultados(s, full, ayer, ayer, f"{ayer:%Y-%m-%d}", reg_prev, w)
         semana += resultados(s, full, lunes, domingo, f"{lunes:%Y-%m-%d} a {domingo:%Y-%m-%d}", reg_prev, w)
@@ -581,7 +668,14 @@ def main():
     if not a.sin_logos:
         logo_rows = logos(("nba", "nfl", "nhl", "mlb"))
         (OUT / "logos.json").write_text(json.dumps(logo_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    if nuevos:
+    if ac_tarde:
+        for c in ("ac_code", "ac_mercado", "ac_prob"):
+            if c not in reg.columns:
+                reg[c] = None
+            reg[c] = reg[c].astype(object)
+        for gid, (c, m, pr) in ac_tarde.items():
+            reg.loc[reg.id == gid, ["ac_code", "ac_mercado", "ac_prob"]] = [c, m, pr]
+    if nuevos or ac_tarde:
         pd.concat([reg, pd.DataFrame(nuevos)]).to_csv(REG, index=False)
     for k, v in dict(mercados=mercados, posiciones=pos, dia=dia, semana=semana, juegos=juegos).items():
         (OUT / f"{k}.json").write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":"), default=str), encoding="utf-8")

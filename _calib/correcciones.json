@@ -1,0 +1,23 @@
+{
+ "nota": "q = sigmoide(a·logit(p) + lado·b); lado +1 local/más/sí/par, −1 el otro (calibracion_mercados.py)",
+ "ligas": {
+  "NHL": {
+   "Marcador exacto (con prórroga)": [
+    1.0629,
+    -0.0202
+   ]
+  },
+  "MLB": {
+   "Total de carreras": [
+    0.9577,
+    0.1009
+   ]
+  },
+  "LMP": {
+   "Total de carreras": [
+    0.9592,
+    0.1822
+   ]
+  }
+ }
+}

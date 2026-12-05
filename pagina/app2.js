@@ -160,6 +160,7 @@ dash.calc('semana_resumen', { inputs: ['semana'], title: 'Resumen de la semana a
         const t = el('span', 't');
         t.append(mark(el('span', null, r.mercado), 'mercados', 'mercado', w));
         if (esRec(r)) t.append(el('span', 'lx-badge hoy', 'Recomendada'));
+        if (g.ac_sel && r.sel === g.ac_sel) t.append(el('span', 'lx-badge hoy', 'Alta confianza'));
         const v = el('span', 'v');
         const cj = el('small');
         cj.append(el('span', null, 'cuota justa '), mark(el('span', null, F.dec2(Number(r.cuota_justa))), 'mercados', 'cuota_justa', w));
@@ -419,7 +420,7 @@ dash.calc('semana_resumen', { inputs: ['semana'], title: 'Resumen de la semana a
       const tr = el('tr');
       tr.dataset.key = enc(r.liga);
       [r.liga, f(r.juegos, F.int), f(r.acierto_modelo, F.pct1), f(r.ll_modelo, F.dec3), f(r.ll_base, F.dec3), f(r.ll_mercado, F.dec3), f(r.brier_modelo, F.dec3),
-        f(r.err_margen, F.dec), f(r.err_total, F.dec), f(r.acierto_ats, F.pct1), f(r.acierto_ou, F.pct1), f(r.rec_acierto, F.pct1), f(r.rec_prob_media, F.pct1)].forEach((v, i) => tr.append(el('td', i ? 'num' : null, v)));
+        f(r.err_margen, F.dec), f(r.err_total, F.dec), f(r.acierto_ats, F.pct1), f(r.acierto_ou, F.pct1), f(r.rec_acierto, F.pct1), f(r.rec_prob_media, F.pct1), f(r.ac_acierto, F.pct1), f(r.ac_prob_media, F.pct1)].forEach((v, i) => tr.append(el('td', i ? 'num' : null, v)));
       tb.append(tr);
     });
   });
