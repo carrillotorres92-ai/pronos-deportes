@@ -1520,7 +1520,7 @@ ncaaw-20261201-ball-md,NCAAW,2026-12-01,Maryland,Ball State,0.9318,85.69,65.03,p
 ncaaw-20261201-mur-uab,NCAAW,2026-12-01,UAB,Murray State,0.2383,73.41,83.32,pts:V:O:79.5,Murray State: más de 79.5,0.638,2026-11-29T17:57:34Z,,,
 ncaaw-20261201-norf-isu,NCAAW,2026-12-01,Iowa State,Norfolk State,0.9195,76.13,56.69,hc:L:-15.5,Iowa State -15.5,0.6117,2026-11-29T17:57:34Z,,,
 ncaaw-20261201-vill-tem,NCAAW,2026-12-01,Temple,Villanova,0.4036,69.44,72.84,pts:V:O:68.5,Villanova: más de 68.5,0.656,2026-11-29T17:57:34Z,,,
-nba-20261206-sac-den,NBA,2026-12-06,Denver Nuggets,Sacramento Kings,0.8015,121.75,109.82,hc:L:-8.5,Denver Nuggets -8.5,0.596,2026-11-30T20:46:12Z,,,
+nba-20261206-sac-den,NBA,2026-12-06,Denver Nuggets,Sacramento Kings,0.8015,121.75,109.82,hc:L:-8.5,Denver Nuggets -8.5,0.596,2026-11-30T20:46:12Z,ml:L,Gana Denver Nuggets,0.8455
 nba-20261206-lac-min,NBA,2026-12-06,Minnesota Timberwolves,LA Clippers,0.8094,116.84,104.51,pts:V:U:108.5,LA Clippers: menos de 108.5,0.6338,2026-11-30T20:46:12Z,,,
 nba-20261206-lal-okc,NBA,2026-12-06,Oklahoma City Thunder,Los Angeles Lakers,0.5041,112.21,112.09,pts:L:U:116.5,Oklahoma City Thunder: menos de 116.5,0.6433,2026-11-30T20:46:12Z,,,
 nba-20261206-orl-cle,NBA,2026-12-06,Cleveland Cavaliers,Orlando Magic,0.5757,115.21,112.54,hc:L:1.5,Cleveland Cavaliers +1.5,0.6164,2026-11-30T20:46:12Z,,,
@@ -2182,3 +2182,4 @@ ncaaw-20261207-prov-uri,NCAAW,2026-12-07,Rhode Island,Providence,0.8731,67.08,51
 ncaaw-20261207-chst-ill,NCAAW,2026-12-07,Illinois,Chicago State,0.9978,90.6,51.2,pts:L:O:86.5,Illinois: más de 86.5,0.6479,2026-12-05T06:30:27Z,,,
 ncaaw-20261207-pv-lam,NCAAW,2026-12-07,Lamar,Prairie View A&M,0.9485,73.99,51.45,hc:L:-18.5,Lamar -18.5,0.6148,2026-12-05T06:30:27Z,mg:L:11:999,Lamar gana por 11+,0.8114
 ncaaw-20261207-chso-gaso,NCAAW,2026-12-07,Georgia Southern,Charleston Southern,0.9295,76.72,56.38,hc:L:-16.5,Georgia Southern -16.5,0.6095,2026-12-05T06:30:27Z,,,
+ncaaw-20261206-drex-vill,NCAAW,2026-12-06,Villanova,Drexel,0.7585,66.2,56.51,pts:V:U:60.5,Drexel: menos de 60.5,0.6441,2026-12-05T13:42:22Z,,,

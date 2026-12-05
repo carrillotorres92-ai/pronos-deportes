@@ -971,7 +971,7 @@ date,season,stype,home,away,hp,ap,neutral,spread,total_line,ml_home,ml_away,home
 2026-12-04,2027,reg,JAL,CUL,7.0,14.0,False,,,,,,,
 2026-12-04,2027,reg,OBR,GSV,1.0,4.0,False,,,,,,,
 2026-12-04,2027,reg,HER,MOC,10.0,2.0,False,,,,,,,
-2026-12-04,2027,reg,MXC,NAV,,,False,,,,,,,
+2026-12-04,2027,reg,MXC,NAV,7.0,4.0,False,,,,,,,
 2026-12-05,2027,reg,JAL,CUL,,,False,,,,,,,
 2026-12-05,2027,reg,HER,MOC,,,False,,,,,,,
 2026-12-05,2027,reg,NAY,MAZ,,,False,,,,,,,
