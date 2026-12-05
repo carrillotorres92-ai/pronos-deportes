@@ -41,16 +41,24 @@ UA = {"User-Agent": "Mozilla/5.0 (pronosticos-dashboard)"}
 STATS = {
     "nba": {"pts": ("pts", "Puntos", "puntos", "nb"), "reb": ("reb", "Rebotes", "rebotes", "nb"),
             "ast": ("ast", "Asistencias", "asistencias", "nb"), "tpm": ("tpm", "Triples", "triples", "nb"),
-            "pra": (("pts", "reb", "ast"), "Puntos + rebotes + asistencias", "P+R+A", "nb")},
+            "pra": (("pts", "reb", "ast"), "Puntos + rebotes + asistencias", "P+R+A", "nb"),
+            "pr": (("pts", "reb"), "Puntos + rebotes", "P+R", "nb"),
+            "pa": (("pts", "ast"), "Puntos + asistencias", "P+A", "nb"),
+            "ra": (("reb", "ast"), "Rebotes + asistencias", "R+A", "nb"),
+            "stl": ("stl", "Robos", "robos", "nb"), "blk": ("blk", "Tapones", "tapones", "nb"),
+            "sb": (("stl", "blk"), "Robos + tapones", "robos + tapones", "nb")},
     "nhl": {"g": ("g", "Gol", "goles", "nb"), "a": ("a", "Asistencias", "asistencias", "nb"),
-            "p": ("p", "Puntos (gol o asistencia)", "puntos", "nb"), "sog": ("sog", "Tiros a gol", "tiros", "nb")},
+            "p": ("p", "Puntos (gol o asistencia)", "puntos", "nb"), "sog": ("sog", "Tiros a gol", "tiros", "nb"),
+            "bks": ("bks", "Tiros bloqueados", "bloqueos", "nb")},
+    # golpes (hit) se baja pero no se pronostica: en la prueba salía sobreconfiado (45 % -> 37 %)
     "nfl": {"pyd": ("pyd", "Yardas de pase", "yardas", "nb"), "cmp": ("cmp", "Pases completos", "pases", "nb"),
-            "ptd": ("ptd", "Touchdowns de pase", "TD", "nb"), "ryd": ("ryd", "Yardas por tierra", "yardas", "nb"),
+            "ptd": ("ptd", "Touchdowns de pase", "TD", "nb"), "att": ("att", "Pases intentados", "pases", "nb"),
+            "car": ("car", "Acarreos", "acarreos", "nb"), "ryd": ("ryd", "Yardas por tierra", "yardas", "nb"),
             "recyd": ("recyd", "Yardas por recepción", "yardas", "nb"), "rec": ("rec", "Recepciones", "recepciones", "nb"),
             "td": (("rtd", "rectd"), "Anota touchdown", "TD", "nb")},
 }
 H = {"nba": 8, "nhl": 12, "nfl": 6}          # vida media (juegos) del promedio exponencial
-DIAS = {"nba": 2, "nhl": 2, "nfl": 7}         # días hacia adelante con props (hoy y mañana; NFL toda la semana)
+DIAS = {"nba": 3, "nhl": 3, "nfl": 7}         # días hacia adelante con props (hoy, mañana y pasado; NFL toda la semana)
 K_PRIOR = {"nba": 60.0, "nhl": 8.0, "nfl": 3.0}   # peso del promedio de la liga (minutos NBA; juegos NHL/NFL)
 
 
@@ -80,7 +88,8 @@ def bajar_nba():
     out = DATA / "JUG_NBA.csv"
     cur = nba_temp(date.today())
     old = pd.read_csv(out) if out.exists() else pd.DataFrame()
-    frames = [old[old.season < cur]] if len(old) and (old.season == cur - 1).any() else []
+    completo = len(old) and (old.season == cur - 1).any() and "stl" in old.columns
+    frames = [old[old.season < cur]] if completo else []
     temps = [cur] if frames else [cur - 1, cur]
     for y in temps:
         url = ("https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/"
@@ -93,7 +102,8 @@ def bajar_nba():
                           "pid": d.athlete_id, "name": d.athlete_display_name, "pos": d.athlete_position_abbreviation,
                           "team": d.team_abbreviation, "opp": d.opponent_team_abbreviation,
                           "home": d.home_away == "home", "min": mins, "pts": d.points, "reb": d.rebounds,
-                          "ast": d.assists, "tpm": d.three_point_field_goals_made, "starter": d.starter})
+                          "ast": d.assists, "tpm": d.three_point_field_goals_made, "stl": d.steals, "blk": d.blocks,
+                          "starter": d.starter})
         f = f[f["min"].fillna(0) > 0]
         frames.append(f)
         print(f"  NBA {y}: {len(f)} filas de jugador")
@@ -102,17 +112,14 @@ def bajar_nba():
     return d
 
 
-def bajar_nhl():
-    out = DATA / "JUG_NHL.csv"
-    old = pd.read_csv(out) if out.exists() else pd.DataFrame()
-    hoy = date.today()
-    ini = (pd.Timestamp(old.date.max()) - pd.Timedelta(days=3)).date() if len(old) else date(2024, 10, 1)
-    rows, d0 = [], ini
-    base = "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=true&limit=100&start={st}" \
+def nhl_reporte(rep, d0, hoy, paso=2):
+    """Filas por jugador y juego del reporte `rep` (summary, realtime) de api.nhle.com entre d0 y hoy."""
+    base = f"https://api.nhle.com/stats/rest/en/skater/{rep}?isAggregate=false&isGame=true&limit=100&start={{st}}" \
            "&sort=%5B%7B%22property%22:%22playerId%22,%22direction%22:%22ASC%22%7D,%7B%22property%22:%22gameId%22," \
            "%22direction%22:%22ASC%22%7D%5D&cayenneExp=gameDate%3E=%22{a}%22%20and%20gameDate%3C=%22{b}%22%20and%20gameTypeId%3E=2"
+    rows = []
     while d0 <= hoy:
-        d1 = min(d0 + timedelta(days=2), hoy)
+        d1 = min(d0 + timedelta(days=paso), hoy)
         st = 0
         while True:
             js = json.loads(get(base.format(st=st, a=d0, b=d1)))
@@ -121,6 +128,23 @@ def bajar_nhl():
             if st >= js.get("total", 0) or not js["data"]:
                 break
         d0 = d1 + timedelta(days=1)
+    return rows
+
+
+def bajar_nhl():
+    out = DATA / "JUG_NHL.csv"
+    old = pd.read_csv(out) if out.exists() else pd.DataFrame()
+    hoy = date.today()
+    ini = (pd.Timestamp(old.date.max()) - pd.Timedelta(days=3)).date() if len(old) else date(2024, 10, 1)
+    rows = nhl_reporte("summary", ini, hoy)
+    # golpes y tiros bloqueados (reporte realtime); la primera vez, toda la historia
+    ini_rt = ini if len(old) and "hit" in old.columns else (pd.Timestamp(old.date.min()).date() if len(old) else ini)
+    rt = nhl_reporte("realtime", ini_rt, hoy, paso=6)
+    rt = pd.DataFrame(rt)
+    rt = (rt[["gameId", "playerId", "hits", "blockedShots"]].rename(
+        columns={"gameId": "gid", "playerId": "pid", "hits": "hit", "blockedShots": "bks"})
+        if len(rt) else pd.DataFrame(columns=["gid", "pid", "hit", "bks"]))
+    print(f"  NHL realtime: {len(rt)} filas desde {ini_rt}")
     if rows:
         r = pd.DataFrame(rows)
         f = pd.DataFrame({"date": r.gameDate, "season": (r.gameId // 1000000).astype(int) + 1,
@@ -132,6 +156,14 @@ def bajar_nhl():
         d = pd.concat([old, f], ignore_index=True).drop_duplicates(["gid", "pid"], keep="last")
     else:
         d = old
+    if len(rt):
+        rt = rt.drop_duplicates(["gid", "pid"], keep="last").set_index(["gid", "pid"])
+        d = d.set_index(["gid", "pid"])
+        for c in ("hit", "bks"):
+            if c not in d.columns:
+                d[c] = np.nan
+            d[c] = rt[c].reindex(d.index).combine_first(d[c])
+        d = d.reset_index()
     d.to_csv(out, index=False)
     print(f"  NHL: {len(rows)} filas nuevas, {len(d)} en total")
     return d
@@ -171,7 +203,9 @@ def cargar(s):
         d["orden"] = (pd.to_datetime(d.date) - pd.Timestamp("2000-01-01")).dt.days
     for k, (col, *_r) in STATS[s].items():
         if isinstance(col, tuple):
-            d[k] = d[list(col)].sum(axis=1)
+            d[k] = d[list(col)].sum(axis=1, min_count=len(col))
+        elif col not in d.columns:
+            d[col] = np.nan
     return d.sort_values(["pid", "orden"], kind="stable").reset_index(drop=True)
 
 
@@ -303,9 +337,10 @@ def probar(ligas):
             else:
                 base = media_base(s, T["pre_" + k], 1.0, T.n_prev, 1.0, Lk)
             y = T[k].astype(float)
-            sel = base > (0.05 if s == "nhl" else 0.3)
+            sel = (base > (0.05 if s == "nhl" else 0.3)) & y.notna()
             if s == "nfl":   # solo los que hacen esa tarea
-                sel &= base > {"pyd": 120, "cmp": 10, "ptd": .6, "ryd": 25, "recyd": 20, "rec": 2, "td": .15}[k]
+                sel &= base > {"pyd": 120, "cmp": 10, "att": 15, "ptd": .6, "ryd": 25, "car": 6, "recyd": 20, "rec": 2,
+                                "td": .15}[k]
             b, yy, cx = base[sel], y[sel], T.ctx[sel]
             mae = lambda a: float(np.abs(b * cx ** a - yy).mean())   # noqa: E731
             alfa = 0.0 if s == "nfl" else minimize_scalar(mae, bounds=(0, 1.5), method="bounded").x
@@ -343,7 +378,7 @@ def probar(ligas):
 class Props:
     """Props de los juegos próximos de una liga."""
     TOP = {"nba": 8, "nhl": 7}
-    NFL_ROL = {"QB": (1, ("pyd", "cmp", "ptd")), "RB": (2, ("ryd", "rec", "recyd", "td")),
+    NFL_ROL = {"QB": (1, ("pyd", "cmp", "att", "ptd")), "RB": (2, ("ryd", "car", "rec", "recyd", "td")),
                "WR": (3, ("recyd", "rec", "td")), "TE": (1, ("recyd", "rec", "td"))}
 
     def __init__(self, s, hoy, bajas=None):
@@ -421,8 +456,13 @@ class Props:
                 js = [x for x in js if x[1]["ult_min"] >= 15]
                 elig = {pid: list(STATS[s]) for pid, *_ in js}
             elif s == "nhl":
-                js = sorted(js, key=lambda x: -x[3]["p"])[:self.TOP[s]]
-                elig = {pid: list(STATS[s]) for pid, *_ in js}
+                top = sorted(js, key=lambda x: -x[3]["p"])[:self.TOP[s]]
+                elig = {pid: list(STATS[s]) for pid, *_ in top}
+                # los dos que más bloquean (casi siempre defensas), aunque no estén entre los de más puntos
+                extra = [x for x in sorted(js, key=lambda x: -x[3]["bks"]) if x[0] not in elig][:2]
+                for x in extra:
+                    elig[x[0]] = ["bks", "sog"]
+                js = top + extra
             else:
                 elig, sel = {}, []
                 for pos, (n, ks) in self.NFL_ROL.items():
