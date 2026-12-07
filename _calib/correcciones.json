@@ -3,8 +3,8 @@
  "ligas": {
   "NHL": {
    "Marcador exacto (con prórroga)": [
-    1.0629,
-    -0.0202
+    1.0617,
+    -0.02
    ]
   },
   "MLB": {
@@ -15,8 +15,8 @@
   },
   "LMP": {
    "Total de carreras": [
-    0.9592,
-    0.1822
+    0.9597,
+    0.1845
    ]
   }
  }

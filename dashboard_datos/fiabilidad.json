@@ -22,10 +22,10 @@
   "rec_prob_media": 0.6402414705177004,
   "rec_acierto": 0.6484076433121019,
   "ll_modelo_mismo": 0.5758044473098584,
-  "ac_juegos": 464,
-  "ac_cobertura": 0.169,
+  "ac_juegos": 465,
+  "ac_cobertura": 0.1688,
   "ac_prob_media": 0.844,
-  "ac_acierto": 0.8664
+  "ac_acierto": 0.8667
  },
  {
   "liga": "NFL",
@@ -51,7 +51,7 @@
   "rec_acierto": 0.605080831408776,
   "ll_modelo_mismo": 0.6104439820177443,
   "ac_juegos": 68,
-  "ac_cobertura": 0.0993,
+  "ac_cobertura": 0.0976,
   "ac_prob_media": 0.8416,
   "ac_acierto": 0.9118
  },
@@ -78,10 +78,10 @@
   "rec_prob_media": 0.6680425681252957,
   "rec_acierto": 0.6561264822134387,
   "ll_modelo_mismo": 0.6758874701800874,
-  "ac_juegos": 1344,
-  "ac_cobertura": 0.4375,
+  "ac_juegos": 1349,
+  "ac_cobertura": 0.4366,
   "ac_prob_media": 0.8452,
-  "ac_acierto": 0.8571
+  "ac_acierto": 0.8577
  },
  {
   "liga": "MLB",
@@ -187,10 +187,10 @@
   "rec_juegos": 6528,
   "rec_prob_media": 0.6470433603048892,
   "rec_acierto": 0.6727941176470589,
-  "ac_juegos": 2040,
-  "ac_cobertura": 0.1758,
+  "ac_juegos": 2059,
+  "ac_cobertura": 0.1753,
   "ac_prob_media": 0.8448,
-  "ac_acierto": 0.8907
+  "ac_acierto": 0.8912
  },
  {
   "liga": "NCAAW",
@@ -214,9 +214,9 @@
   "rec_juegos": 6416,
   "rec_prob_media": 0.6579385334231878,
   "rec_acierto": 0.6984102244389028,
-  "ac_juegos": 2523,
-  "ac_cobertura": 0.227,
-  "ac_prob_media": 0.8472,
-  "ac_acierto": 0.9128
+  "ac_juegos": 2566,
+  "ac_cobertura": 0.2279,
+  "ac_prob_media": 0.8471,
+  "ac_acierto": 0.9123
  }
 ]
