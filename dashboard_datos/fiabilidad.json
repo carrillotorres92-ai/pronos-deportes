@@ -51,7 +51,7 @@
   "rec_acierto": 0.605080831408776,
   "ll_modelo_mismo": 0.6104439820177443,
   "ac_juegos": 68,
-  "ac_cobertura": 0.0976,
+  "ac_cobertura": 0.0974,
   "ac_prob_media": 0.8416,
   "ac_acierto": 0.9118
  },
@@ -78,10 +78,10 @@
   "rec_prob_media": 0.6680425681252957,
   "rec_acierto": 0.6561264822134387,
   "ll_modelo_mismo": 0.6758874701800874,
-  "ac_juegos": 1349,
-  "ac_cobertura": 0.4366,
+  "ac_juegos": 1351,
+  "ac_cobertura": 0.4367,
   "ac_prob_media": 0.8452,
-  "ac_acierto": 0.8577
+  "ac_acierto": 0.8579
  },
  {
   "liga": "MLB",
