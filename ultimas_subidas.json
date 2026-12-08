@@ -1,71 +1,71 @@
 {
  "deportes/analisis_1.json": {
-  "sha256": "4d4fb327f72c4798a08a4b9ad56b9debf5e1cae868a1a8f0167187977f13b532",
-  "url": "/_blob/f5e4fabf89e8970778d2be3d41a9b051"
+  "sha256": "72e05efe7b86af90c19b233ba1c4932915fcb8839dcd7a2655055b093c678d98",
+  "url": "/_blob/9ca50d360e4bd7143fce126521618c0b"
  },
  "deportes/dia.json": {
-  "sha256": "023c5039d2b6f74fd4e920a4c749e5f72dede779c1e6fdc2cf180dd0c7084188",
-  "url": "/_blob/db1072f4400df2da91a8f90a9afc987b"
+  "sha256": "2929436e89940251e5fc8ff792b5ad6e1b99548a2fee1d9bc31d26b83198d97e",
+  "url": "/_blob/cd761a3fbe4c2d55c190fc4b18f947a6"
  },
  "deportes/juegos_1.json": {
-  "sha256": "4d34bfc0992fa6da79cc0c1a6673f5ed3136c90248e398a90bdde676f29c72ca",
-  "url": "/_blob/6d3eb89efd091cd9bc387af6c5529ab4"
+  "sha256": "67c73f532784114cd0260cc5f9d38017542d94ecb3105d741d7b9721a24c6be5",
+  "url": "/_blob/cfb865fbfeccc6a855faa611b640ec2b"
  },
  "deportes/ligas.json": {
-  "sha256": "c1720ddcf7c2db12b3aebb6875ef63c607c48a758c00579e591c6bd7ed70ff32",
-  "url": "/_blob/0eecaab18605a87743374089ec1c3136"
+  "sha256": "a37b95948acc8df8ca2b6ada13234edd086f9c70afb4d01f51b939ea074d402f",
+  "url": "/_blob/818ddf6ebb6d723fe473be94ed3eab23"
  },
  "deportes/margenes.json": {
-  "sha256": "532be1b9f74704ed4ed160e3883d34d79cf148167d59bdcbe9497bcd48da4c27",
-  "url": "/_blob/276f4298d52ad2420815c40f24e49620"
+  "sha256": "319b41972ce4a8f8cff51edf339102a899e648587fd4f639097b7bbc2e014d28",
+  "url": "/_blob/34d19a85a8ccdbd101cc418a23ccfdc3"
  },
  "deportes/mercados_1.json": {
-  "sha256": "31b575e902559af912c62c4671845fcbe2f97e47c66921cc6eb215397f44cae5",
-  "url": "/_blob/9f27df3dbe2aa93a916bc37b245ff3e9"
+  "sha256": "3e0742a9f305c856c79a9fc87acf03c6cf39dbc5aeb90c7bfbcd7283c1231a84",
+  "url": "/_blob/199c00d9b9cf84e06c6d9e32527794fb"
  },
  "deportes/mercados_2.json": {
-  "sha256": "8a10480c7807865fc5809b69938c0191fce85d8e029020242813b58f5acf8ac7",
-  "url": "/_blob/e9592b4820a6ae456e4e3247d119c1fd"
+  "sha256": "e54ec4ed418e6c89909642796630215af46d28fd370ddd537b1b2cab989c7815",
+  "url": "/_blob/f5a6e4dd3f9ce58acde8db8a38f1ee77"
  },
  "deportes/mercados_3.json": {
-  "sha256": "ba8d37c024e35784a49f9ce8dc885d4ce2cb0f47e43a978ca7e9e6561e9fe8d7",
-  "url": "/_blob/6487c66a91458dd87d26fe490bdc3ff6"
+  "sha256": "2ca236c3f81c7cff58b31d1a4825b1ac96e12369ca32808aba600d28eb78bfce",
+  "url": "/_blob/e2d11cf2bbc2a51e748bb6fa90da78ad"
  },
  "deportes/mercados_4.json": {
-  "sha256": "4644fb46d8abf736d8ba310ffedfefb08ae5dcf8313ca353daabb7b2657fbd45",
-  "url": "/_blob/36a018f2b6d1bb2bce301680ede1e645"
+  "sha256": "41dde094a9232b4971ff8502d27ce4c8cb942f2a8e95df082e8c2bdeea2951cf",
+  "url": "/_blob/537c51791244a51f311e45a46f1a3efa"
  },
  "deportes/mercados_5.json": {
-  "sha256": "d513dc157dee4f225a0b78a8058424e3b2b798507c4988875e460a8367132d4c",
-  "url": "/_blob/5e020b8b57ca3c3fe6458a82012e112d"
+  "sha256": "442db9c631fd43f4df0f8e4b7a85f58f68a81acf1e40528dddc276d2dd42db77",
+  "url": "/_blob/10e1e01c33d4e5f2328befaeeb94218a"
  },
  "deportes/mercados_6.json": {
-  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "url": "/_blob/97eb028c2564ac87726780b03012f35c"
+  "sha256": "e43ae1a7940e86403fa8942a40ff92001a87763d7609a5c575b58a81e27547ec",
+  "url": "/_blob/41fdd7534db5e8572ef36c4273a30631"
  },
  "deportes/posiciones.json": {
-  "sha256": "5677c0d1098268430397e9c269ebc6fa2db8a0427b446eb55041db9a572aa054",
-  "url": "/_blob/d208f623df0e8ba0e38a8f567af33fb2"
+  "sha256": "3fd6b951c9016d47f33ed7ad8c5064d07e2a1df95cbb8a79d739088d954b6c2f",
+  "url": "/_blob/c40392f7ded1ed10c42cdcad0b7f9a18"
  },
  "deportes/ranking.json": {
-  "sha256": "96bd77d55f8041007669dbfc6d443101eef87e41b5e8f6127d62e9e33f28e489",
-  "url": "/_blob/c40cdb78f271c5c813998b3acd4ed0f8"
+  "sha256": "830eca40d0371e18ce9069ed7fc62b4d769283f1d8bf40c5cbb25ffaeab3e65a",
+  "url": "/_blob/b6bdc935a6acc386ae09e8f47bcd6767"
  },
  "deportes/semana.json": {
   "sha256": "12348a81f3b33e662ce2a9ab0a4ea97eba5382caf0e5b1f6ed504de5e6dfc241",
   "url": "/_blob/ac08d3c688e7706d7d5137d0b2252ae4"
  },
  "deportes/temporadas.json": {
-  "sha256": "b2d0d123a15c522bc8cdecf841012b40942e293711087340557647a362c09e20",
-  "url": "/_blob/b3a104b244e3c77276a43032775a5e0d"
+  "sha256": "c9bb476d0ca9cc9210ed263297b5657e866a534b1fe93c2bf7d32e0f15c299b9",
+  "url": "/_blob/cecf1c167af95053f37368986a14fcbb"
  },
  "deportes/totales.json": {
-  "sha256": "c2b415643fe1ba31380cdcf24c5d31689c5d8b54c64a4ea49e045162f70891ab",
-  "url": "/_blob/952201c4601ee8e5410eedb307616c26"
+  "sha256": "eae603a8c5aeb7400c84f55279997b3ae60fb5d3764718ef797924ab4fe1bee6",
+  "url": "/_blob/116e40a84a89108c66a9b0736e05622e"
  },
  "deportes/victorias.json": {
-  "sha256": "6ba2f7720a9b5654d1eef84f62fe6b8dbd50f46ae2ddbdf1866bff6d0394a9b4",
-  "url": "/_blob/3771e7f6bfcb7664ec51f6dfe4b6ce16"
+  "sha256": "4ec941fe54f8437e8c00b791e82bfe883de25b9540d6713bda98c4ead6b98ebb",
+  "url": "/_blob/ac3ef3dad3975476c78c52cd352d717b"
  },
  "deportes/abridores.json": {
   "sha256": "bedb57996247d7b974fee99c632c222878b1eb579adba2ddc2c3e55a878939a4",
@@ -88,8 +88,8 @@
   "url": "/_blob/ce226bbebe2b68f435dd7f0306fd2e8d"
  },
  "deportes/mercados_7.json": {
-  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-  "url": "/_blob/31b363c5ceb6e3e76cb0db9fc6f9a2ba"
+  "sha256": "f092b28b5b84731401b29798b5a2af9ec883864a3306f845f9d56e03c0af36a3",
+  "url": "/_blob/35ec916ded2f62344f985785c68c30ad"
  },
  "deportes/mercados_8.json": {
   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
