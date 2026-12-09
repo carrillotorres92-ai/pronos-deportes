@@ -30,7 +30,11 @@ AQUI = Path(__file__).resolve().parent
 CAL = AQUI / "_calib"
 OUT = AQUI / "dashboard_datos"
 LIGA = {"nba": "NBA", "nfl": "NFL", "nhl": "NHL", "mlb": "MLB", "lmp": "LMP", "ncaam": "NCAAM", "ncaaw": "NCAAW"}
-FAMILIAS = {("LMP", "Total de carreras"), ("MLB", "Total de carreras"), ("NHL", "Marcador exacto (con prórroga)")}
+FAMILIAS = {("LMP", "Total de carreras"), ("MLB", "Total de carreras"), ("NHL", "Marcador exacto (con prórroga)"),
+            # 9-dic-2026: entrenada con las temporadas anteriores y probada en la siguiente (log loss por juego,
+            # scratchpad cal_wf.py): NCAA femenil hándicap z −2.8 y margen z −2.8, NHL total de goles z −2.2,
+            # NCAA varonil hándicap z −2.1. En el hándicap el «lado» es quien da la línea (favorito).
+            ("NCAAW", "Hándicap"), ("NCAAW", "Margen"), ("NHL", "Total de goles"), ("NCAAM", "Hándicap")}
 LAM = 200.0          # encogimiento hacia «sin corrección» (a=1, b=0)
 TOPE_B = 0.3
 TRAMOS = [.5, .6, .7, .8, .9, 1.0]
@@ -39,7 +43,10 @@ E = 1e-4
 
 def lado(code):
     k = code.split(":")
-    if k[0] in ("ml", "hc", "r3", "ot", "ba", "pi"):
+    if k[0] == "hc":   # 9-dic-2026: lado que da la línea (−1.5, −5.5…) frente al que la recibe
+        x = float(k[2])
+        return 1 if (k[1] == "L" and x < 0) or (k[1] == "V" and x > 0) else -1
+    if k[0] in ("ml", "r3", "ot", "ba", "pi"):
         return 1 if k[1] in ("L", "S", "P") else -1
     if k[0] == "tot":
         return 1 if k[1] == "O" else -1
@@ -112,7 +119,7 @@ def main():
     for r in filas:
         r["diferencia"] = round(r["frecuencia_real"] - r["prob_media"], 4)
     (CAL / "correcciones.json").write_text(json.dumps(dict(
-        nota="q = sigmoide(a·logit(p) + lado·b); lado +1 local/más/sí/par, −1 el otro (calibracion_mercados.py)",
+        nota="q = sigmoide(a·logit(p) + lado·b); lado +1 local/más/sí/par (en hándicap, quien da la línea), −1 el otro (calibracion_mercados.py)",
         ligas=corr), ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "calibracion_mercados.json").write_text(json.dumps(filas, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     fz = OUT / "fiabilidad.json"

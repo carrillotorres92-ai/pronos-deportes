@@ -54,7 +54,10 @@ def lado(code):
     """+1 para el primer lado de un par (local, más, sí, par), −1 para el otro y 0 si no forma par: así la
     corrección conserva que las dos opciones sumen 1."""
     k = code.split(":")
-    if k[0] in ("ml", "hc", "r3", "ot", "ba", "pi"):
+    if k[0] == "hc":   # 9-dic-2026: lado que da la línea (−1.5, −5.5…) frente al que la recibe
+        x = float(k[2])
+        return 1 if (k[1] == "L" and x < 0) or (k[1] == "V" and x > 0) else -1
+    if k[0] in ("ml", "r3", "ot", "ba", "pi"):
         return 1 if k[1] in ("L", "S", "P") else -1
     if k[0] == "tot":
         return 1 if k[1] == "O" else -1
@@ -70,8 +73,9 @@ def corregir_filas(s, rows):
         return rows
     for r in rows:
         ab = c.get(r["grupo"])
-        if not ab or r["prob"] is None:
+        if not ab or r["prob"] is None or r.get("_corregida"):
             continue
+        r["_corregida"] = True   # una sola vez (evaluar ya corrige antes de elegir la recomendación)
         p = min(max(float(r["prob"]), 1e-4), 1 - 1e-4)
         sg = lado(r["code"]) or 1
         r["prob"] = float(1 / (1 + math.exp(-(ab[0] * math.log(p / (1 - p)) + sg * ab[1]))))
@@ -454,8 +458,15 @@ def evaluar(s, g, rm, el, w, B, est=None):
         else:
             pr = seleccion(code, o, p, sdt, mh, ma)
         rows.append(dict(grupo=grupo, mercado=lab, code=code, prob=pr, base=base_de(code, B), cuota=cuota))
+    corregir_filas(s, rows)
+    # 9-dic-2026: la más probable entre 55 y 85 % que supere la frecuencia de la liga (antes: la que más se apartaba
+    # de la liga, que elegía donde el modelo más discrepa y prometía de más). Walk-forward nov-2024 a dic-2026
+    # (prometido → real): NBA 64.1→64.9 % a 68.9→69.5 %, NHL 68.2→66.1 % a 77.4→75.2 %, MLB 63.7→61.6 % a
+    # 69.6→69.0 %, NFL 61.8→62.9 % a 68.1→69.3 %, NCAAM 65.1→67.9 % a 69.7→71.8 %, NCAAW 65.9→70.9 % a
+    # 69.6→73.7 %, LMP 65.1→63.0 % a 70.5→71.2 %; mejora en cada temporada por separado.
     elegibles = [r for r in rows if .55 <= r["prob"] <= .85 and r["grupo"] != "Margen"]
-    rec = max(elegibles, key=lambda r: r["prob"] - r["base"]) if elegibles else None
+    sobre = [r for r in elegibles if r["base"] is not None and r["prob"] >= r["base"]]
+    rec = max(sobre or elegibles, key=lambda r: r["prob"]) if elegibles else None
     for r in rows:
         r["recomendada"] = r is rec
     H, A = team_label(g.home, s), team_label(g.away, s)
