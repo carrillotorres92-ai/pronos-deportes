@@ -88,7 +88,6 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 2506,PRES,Presbyterian,Presbyterian Blue Hose,Big South,Big South Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2506.png
 2344,LONG,Longwood,Longwood Lancers,Big South,Big South Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2344.png
 2908,UPST,South Carolina Upstate,South Carolina Upstate Spartans,Big South,Big South Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2908.png
-2504,PV,Prairie View A&M,Prairie View A&M Lady Panthers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2504.png
 2599,SJU,St. John's,St. John's Red Storm,Big East,Big East Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2599.png
 357,AMCC,Texas A&M-Corpus Christi,Texas A&M-Corpus Christi Islanders,Southland,Southland Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/357.png
 2443,NOLA,LSU New Orleans,LSU New Orleans Privateers,Southland,Southland Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2443.png
@@ -235,6 +234,7 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 253,SUU,Southern Utah,Southern Utah Thunderbirds,Big Sky,Big Sky Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/253.png
 304,IDST,Idaho State,Idaho State Bengals,Big Sky,Big Sky Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/304.png
 2692,WEB,Weber State,Weber State Wildcats,Big Sky,Big Sky Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2692.png
+2400,MVSU,Mississippi Valley State,Mississippi Valley State Devilettes,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2400.png
 2296,JKST,Jackson State,Jackson State Lady Tigers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png
 2377,MCN,McNeese,McNeese Cowgirls,Southland,Southland Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2377.png
 2617,SFA,Stephen F. Austin,Stephen F. Austin Ladyjacks,Southland,Southland Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2617.png
@@ -253,6 +253,8 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 2000,ACU,Abilene Christian,Abilene Christian Wildcats,UAC,United Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2000.png
 2724,WICH,Wichita State,Wichita State Shockers,American,American Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png
 328,USU,Utah State,Utah State Aggies,Pac-12,Pac-12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/328.png
+2504,PV,Prairie View A&M,Prairie View A&M Lady Panthers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2504.png
+2640,TXSO,Texas Southern,Texas Southern Tigers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2640.png
 2569,SCST,South Carolina State,South Carolina State Lady Bulldogs,MEAC,Mid-Eastern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2569.png
 2169,DSU,Delaware State,Delaware State Hornets,MEAC,Mid-Eastern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2169.png
 2154,COPP,Coppin State,Coppin State Eagles,MEAC,Mid-Eastern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2154.png
@@ -360,5 +362,3 @@ id,abr,nombre,completo,conferencia,conferencia_larga,logo
 2463,CSUN,Cal State Northridge,Cal State Northridge Matadors,Big West,Big West Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2463.png
 2250,GONZ,Gonzaga,Gonzaga Bulldogs,Pac-12,Pac-12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2250.png
 265,WSU,Washington State,Washington State Cougars,Pac-12,Pac-12 Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/265.png
-2640,TXSO,Texas Southern,Texas Southern Tigers,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2640.png
-2400,MVSU,Mississippi Valley State,Mississippi Valley State Devilettes,SWAC,Southwestern Athletic Conference,https://a.espncdn.com/i/teamlogos/ncaa/500/2400.png
