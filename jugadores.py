@@ -112,9 +112,10 @@ def bajar_nba():
     return d
 
 
-def nhl_reporte(rep, d0, hoy, paso=2):
-    """Filas por jugador y juego del reporte `rep` (summary, realtime) de api.nhle.com entre d0 y hoy."""
-    base = f"https://api.nhle.com/stats/rest/en/skater/{rep}?isAggregate=false&isGame=true&limit=100&start={{st}}" \
+def nhl_reporte(rep, d0, hoy, paso=2, cat="skater"):
+    """Filas por jugador y juego del reporte `rep` (summary, realtime) de api.nhle.com entre d0 y hoy.
+    cat: "skater" (jugadores de campo) o "goalie" (porteros)."""
+    base = f"https://api.nhle.com/stats/rest/en/{cat}/{rep}?isAggregate=false&isGame=true&limit=100&start={{st}}" \
            "&sort=%5B%7B%22property%22:%22playerId%22,%22direction%22:%22ASC%22%7D,%7B%22property%22:%22gameId%22," \
            "%22direction%22:%22ASC%22%7D%5D&cayenneExp=gameDate%3E=%22{a}%22%20and%20gameDate%3C=%22{b}%22%20and%20gameTypeId%3E=2"
     rows = []
@@ -166,6 +167,36 @@ def bajar_nhl():
         d = d.reset_index()
     d.to_csv(out, index=False)
     print(f"  NHL: {len(rows)} filas nuevas, {len(d)} en total")
+    try:
+        bajar_nhl_porteros()
+    except Exception as ex:  # los porteros son un extra de Tendencias: si fallan, no detienen los props
+        print(f"  NHL porteros: sin actualizar ({ex})")
+    return d
+
+
+def bajar_nhl_porteros():
+    """Porteros por juego (POR_NHL.csv) para la sección de porteros de Tendencias (11-dic-2026).
+    gs = fue titular; sa, sv, ga = tiros recibidos, atajadas y goles en contra; dec = G, P, OT o vacío."""
+    out = DATA / "POR_NHL.csv"
+    old = pd.read_csv(out) if out.exists() else pd.DataFrame()
+    hoy = date.today()
+    ini = (pd.Timestamp(old.date.max()) - pd.Timedelta(days=3)).date() if len(old) else date(2025, 10, 1)
+    rows = nhl_reporte("summary", ini, hoy, paso=6, cat="goalie")
+    if rows:
+        r = pd.DataFrame(rows)
+        dec = np.select([r.wins > 0, r.losses > 0, r.otLosses > 0], ["G", "P", "OT"], "")
+        f = pd.DataFrame({"date": r.gameDate, "season": (r.gameId // 1000000).astype(int) + 1,
+                          "stype": np.where(r.gameId // 10000 % 100 == 3, "post", "reg"), "gid": r.gameId,
+                          "pid": r.playerId, "name": r.goalieFullName, "team": r.teamAbbrev,
+                          "opp": r.opponentTeamAbbrev, "home": r.homeRoad == "H", "gs": r.gamesStarted,
+                          "min": (r.timeOnIce / 60).round(1), "sa": r.shotsAgainst, "sv": r.saves,
+                          "ga": r.goalsAgainst, "dec": dec})
+        f = f[f.gid // 10000 % 100 <= 3]
+        d = pd.concat([old, f], ignore_index=True).drop_duplicates(["gid", "pid"], keep="last")
+    else:
+        d = old
+    d.to_csv(out, index=False)
+    print(f"  NHL porteros: {len(rows)} filas nuevas, {len(d)} en total")
     return d
 
 
