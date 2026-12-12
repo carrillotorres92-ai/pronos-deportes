@@ -28524,6 +28524,25 @@ date,season,stype,gid,pid,name,pos,team,opp,home,min,pts,reb,ast,tpm,stl,blk,sta
 2025-10-21,2026,reg,401809244,4592691.0,Jake LaRavia,F,LAL,GS,True,16.0,5.0,3.0,0.0,1.0,0.0,0.0,False
 2025-10-21,2026,reg,401809244,4397077.0,Jaxson Hayes,C,LAL,GS,True,14.0,4.0,6.0,1.0,0.0,0.0,0.0,False
 2025-10-21,2026,reg,401809244,2990992.0,Marcus Smart,G,LAL,GS,True,23.0,9.0,0.0,0.0,0.0,1.0,0.0,False
+2026-12-11,2027,reg,401909456,5104157.0,Victor Wembanyama,F,SA,BOS,False,39.0,30.0,14.0,1.0,2.0,1.0,0.0,True
+2026-12-11,2027,reg,401909456,4066259.0,De'Aaron Fox,G,SA,BOS,False,20.0,3.0,5.0,5.0,1.0,0.0,0.0,True
+2026-12-11,2027,reg,401909456,4395630.0,Devin Vassell,G,SA,BOS,False,32.0,13.0,6.0,3.0,3.0,0.0,0.0,True
+2026-12-11,2027,reg,401909456,4845367.0,Stephon Castle,G,SA,BOS,False,36.0,15.0,5.0,5.0,3.0,0.0,0.0,True
+2026-12-11,2027,reg,401909456,5037871.0,Dylan Harper,G,SA,BOS,False,32.0,11.0,4.0,7.0,0.0,0.0,0.0,True
+2026-12-11,2027,reg,401909456,6578.0,Harrison Barnes,F,SA,BOS,False,14.0,0.0,2.0,0.0,0.0,0.0,0.0,False
+2026-12-11,2027,reg,401909456,4592479.0,Julian Champagnie,F,SA,BOS,False,30.0,5.0,5.0,3.0,1.0,0.0,1.0,False
+2026-12-11,2027,reg,401909456,5061568.0,Carter Bryant,F,SA,BOS,False,22.0,7.0,3.0,0.0,1.0,0.0,2.0,False
+2026-12-11,2027,reg,401909456,5105809.0,Tarris Reed Jr.,C,SA,BOS,False,9.0,0.0,2.0,0.0,0.0,0.0,0.0,False
+2026-12-11,2027,reg,401909456,3134916.0,Jordan McLaughlin,G,SA,BOS,False,6.0,0.0,1.0,0.0,0.0,0.0,1.0,False
+2026-12-11,2027,reg,401909456,4251.0,Paul George,F,BOS,SA,True,37.0,22.0,6.0,5.0,4.0,1.0,0.0,True
+2026-12-11,2027,reg,401909456,4065648.0,Jayson Tatum,F,BOS,SA,True,41.0,14.0,18.0,7.0,0.0,0.0,0.0,True
+2026-12-11,2027,reg,401909456,4397424.0,Neemias Queta,C,BOS,SA,True,22.0,7.0,5.0,3.0,1.0,0.0,0.0,True
+2026-12-11,2027,reg,401909456,3078576.0,Derrick White,G,BOS,SA,True,36.0,19.0,4.0,2.0,4.0,1.0,0.0,True
+2026-12-11,2027,reg,401909456,4683689.0,Jordan Walsh,G,BOS,SA,True,9.0,3.0,0.0,1.0,1.0,0.0,1.0,True
+2026-12-11,2027,reg,401909456,4065804.0,Sam Hauser,F,BOS,SA,True,13.0,2.0,3.0,0.0,0.0,1.0,0.0,False
+2026-12-11,2027,reg,401909456,4351852.0,Mitchell Robinson,C,BOS,SA,True,26.0,6.0,6.0,0.0,0.0,0.0,0.0,False
+2026-12-11,2027,reg,401909456,4066354.0,Payton Pritchard,G,BOS,SA,True,27.0,7.0,1.0,2.0,1.0,1.0,1.0,False
+2026-12-11,2027,reg,401909456,4593841.0,Baylor Scheierman,G,BOS,SA,True,28.0,14.0,10.0,2.0,4.0,1.0,1.0,False
 2026-12-10,2027,reg,401937107,3136195.0,Karl-Anthony Towns,C,NY,CHA,False,38.0,33.0,10.0,6.0,3.0,3.0,2.0,True
 2026-12-10,2027,reg,401937107,3062679.0,Josh Hart,G,NY,CHA,False,27.0,11.0,2.0,5.0,1.0,1.0,0.0,True
 2026-12-10,2027,reg,401937107,3147657.0,Mikal Bridges,G,NY,CHA,False,33.0,20.0,4.0,2.0,1.0,1.0,0.0,True
@@ -28556,7 +28575,7 @@ date,season,stype,gid,pid,name,pos,team,opp,home,min,pts,reb,ast,tpm,stl,blk,sta
 2026-12-10,2027,reg,401937108,2990984.0,Buddy Hield,G,CHI,ORL,False,22.0,10.0,5.0,1.0,1.0,2.0,0.0,False
 2026-12-10,2027,reg,401937108,4395626.0,Tre Jones,G,CHI,ORL,False,20.0,17.0,3.0,1.0,1.0,1.0,0.0,False
 2026-12-10,2027,reg,401937108,4566434.0,Franz Wagner,F,ORL,CHI,True,38.0,21.0,5.0,7.0,0.0,1.0,1.0,True
-2026-12-10,2027,reg,401937108,4277847.0,Wendell Carter Jr.,C,ORL,CHI,True,31.0,18.0,11.0,0.0,0.0,0.0,2.0,True
+2026-12-10,2027,reg,401937108,4277847.0,Wendell Carter Jr.,C,ORL,CHI,True,31.0,18.0,11.0,0.0,0.0,0.0,1.0,True
 2026-12-10,2027,reg,401937108,4348700.0,Goga Bitadze,C,ORL,CHI,True,26.0,6.0,9.0,0.0,0.0,1.0,1.0,True
 2026-12-10,2027,reg,401937108,4066320.0,Desmond Bane,G,ORL,CHI,True,34.0,19.0,2.0,2.0,5.0,0.0,0.0,True
 2026-12-10,2027,reg,401937108,4432165.0,Jalen Suggs,G,ORL,CHI,True,21.0,3.0,6.0,3.0,1.0,0.0,0.0,True
@@ -28567,7 +28586,7 @@ date,season,stype,gid,pid,name,pos,team,opp,home,min,pts,reb,ast,tpm,stl,blk,sta
 2026-12-10,2027,reg,401937108,4712849.0,Anthony Black,G,ORL,CHI,True,25.0,5.0,4.0,6.0,1.0,1.0,0.0,False
 2026-12-10,2027,reg,401937109,3149673.0,Pascal Siakam,F,IND,WSH,False,28.0,20.0,6.0,3.0,4.0,1.0,1.0,True
 2026-12-10,2027,reg,401937109,4017837.0,Ivica Zubac,C,IND,WSH,False,32.0,14.0,13.0,1.0,0.0,0.0,0.0,True
-2026-12-10,2027,reg,401937109,4395712.0,Andrew Nembhard,G,IND,WSH,False,28.0,4.0,3.0,4.0,0.0,1.0,0.0,True
+2026-12-10,2027,reg,401937109,4395712.0,Andrew Nembhard,G,IND,WSH,False,28.0,4.0,4.0,4.0,0.0,1.0,0.0,True
 2026-12-10,2027,reg,401937109,4396909.0,Aaron Nesmith,G,IND,WSH,False,33.0,10.0,6.0,4.0,2.0,1.0,1.0,True
 2026-12-10,2027,reg,401937109,4396993.0,Tyrese Haliburton,G,IND,WSH,False,26.0,14.0,2.0,8.0,2.0,0.0,1.0,True
 2026-12-10,2027,reg,401937109,4278355.0,Obi Toppin,F,IND,WSH,False,20.0,9.0,5.0,0.0,1.0,1.0,0.0,False
@@ -30050,7 +30069,7 @@ date,season,stype,gid,pid,name,pos,team,opp,home,min,pts,reb,ast,tpm,stl,blk,sta
 2026-11-28,2027,reg,401910048,4395626.0,Tre Jones,G,CHI,IND,True,36.0,19.0,2.0,8.0,0.0,1.0,1.0,True
 2026-11-28,2027,reg,401910048,4431687.0,Patrick Williams,F,CHI,IND,True,24.0,5.0,4.0,1.0,1.0,2.0,0.0,False
 2026-11-28,2027,reg,401910048,5242496.0,Noa Essengue,F,CHI,IND,True,13.0,6.0,3.0,1.0,0.0,2.0,0.0,False
-2026-11-28,2027,reg,401910048,4278067.0,Nic Claxton,C,CHI,IND,True,18.0,7.0,2.0,1.0,0.0,0.0,2.0,False
+2026-11-28,2027,reg,401910048,4278067.0,Nic Claxton,C,CHI,IND,True,18.0,7.0,1.0,1.0,0.0,0.0,2.0,False
 2026-11-28,2027,reg,401910048,4683750.0,Jordan Hawkins,G,CHI,IND,True,16.0,10.0,3.0,0.0,1.0,0.0,1.0,False
 2026-11-28,2027,reg,401910048,4848625.0,Dailyn Swain,G,CHI,IND,True,12.0,7.0,1.0,1.0,1.0,0.0,0.0,False
 2026-11-28,2027,reg,401910049,4222252.0,Isaiah Hartenstein,C,OKC,MIL,False,32.0,2.0,12.0,4.0,0.0,1.0,0.0,True
@@ -35942,7 +35961,7 @@ date,season,stype,gid,pid,name,pos,team,opp,home,min,pts,reb,ast,tpm,stl,blk,sta
 2026-10-23,2027,reg,401909851,3936099.0,Derrick Jones Jr.,F,LAC,LAL,False,35.0,16.0,4.0,1.0,3.0,2.0,0.0,True
 2026-10-23,2027,reg,401909851,4066648.0,Rui Hachimura,F,LAC,LAL,False,33.0,16.0,6.0,1.0,3.0,2.0,0.0,True
 2026-10-23,2027,reg,401909851,4432170.0,Isaiah Jackson,F,LAC,LAL,False,28.0,6.0,6.0,3.0,0.0,3.0,1.0,True
-2026-10-23,2027,reg,401909851,2991139.0,Kris Dunn,G,LAC,LAL,False,34.0,7.0,5.0,5.0,1.0,2.0,0.0,True
+2026-10-23,2027,reg,401909851,2991139.0,Kris Dunn,G,LAC,LAL,False,34.0,7.0,4.0,5.0,1.0,2.0,0.0,True
 2026-10-23,2027,reg,401909851,4396907.0,Darius Garland,G,LAC,LAL,False,37.0,26.0,0.0,6.0,4.0,1.0,0.0,True
 2026-10-23,2027,reg,401909851,3448.0,Brook Lopez,C,LAC,LAL,False,20.0,22.0,4.0,0.0,2.0,0.0,3.0,False
 2026-10-23,2027,reg,401909851,4702352.0,Kobe Sanders,G,LAC,LAL,False,19.0,5.0,3.0,5.0,1.0,1.0,0.0,False
