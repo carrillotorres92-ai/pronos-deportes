@@ -89,9 +89,9 @@ def conf_div(s, t):
     return None, None
 
 
-def american(p):
+def american(p):  # 13-dic-2026 (pedido del usuario): el momio justo ahora va en decimal (1 / p); conserva el nombre
     p = min(max(p, 1e-4), 1 - 1e-4)
-    return f"{-100 * p / (1 - p):.0f}" if p >= 0.5 else f"+{100 * (1 - p) / p:.0f}"
+    return f"{1 / p:.2f}"
 
 
 def f(x, nd=4):
