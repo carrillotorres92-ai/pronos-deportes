@@ -58,3 +58,18 @@ MLB 0.6. `backtest.py` reporta el w óptimo; cambiar con `--w` solo si es establ
 - NFL: ajuste por QB titular (nflverse trae `home_qb_name`), clima (temp, viento).
 - MLB: bullpen, parque (factor de estadio), lineup vs mano del abridor.
 - NBA: minutos de estrellas ausentes (requiere datos de jugadores).
+
+## Ideas evaluadas y descartadas
+
+- **Portero titular en NHL** (14-dic-2026, a pedido del usuario). Calidad de cada portero = goles evitados por juego
+  frente a la atajada promedio de la liga (365 días), con decaimiento (vida media 300 o 1,000 días) y encogimiento
+  (500 a 3,000 tiros); ajuste = titular menos el portero habitual del equipo (últimas 40 titularidades, vida media 20),
+  porque la fuerza del equipo ya lo incluye. Bitácoras de porteros de la API de la NHL desde 2023-24. Efecto (beta en
+  logit por gol evitado, 0.8 a 1.8) ajustado en 2024-25 y probado en 2025-26 (1,394 juegos) y 2026-27 (527):
+  - Sobre lo publicado (modelo + mercado de cierre): −0.04% y +0.02% de log loss (IC −0.34% a +0.26% y −0.48% a +0.53%).
+    El mercado ya incluye al portero.
+  - Sobre el modelo solo (walk-forward sin momios): entre −0.01% y −0.44% según los parámetros, nunca con IC que
+    excluya el cero; con suplentes claros (|ajuste| > 0.1 goles) −0.1% a −0.33%. La calidad absoluta (sin restar la del
+    habitual) empeora (+0.2% a +0.6% en 2025-26).
+  No se incluye. Además, el titular se confirma el mismo día que ESPN publica la línea, así que no hay juegos en que
+  se pueda usar el portero sin que el mercado ya lo tenga. Datos de porteros: `_datos/POR_NHL.csv` (desde oct-2025).
