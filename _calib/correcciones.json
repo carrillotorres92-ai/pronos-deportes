@@ -2,13 +2,13 @@
  "nota": "q = sigmoide(a·logit(p) + lado·b); lado +1 local/más/sí/par (en hándicap, quien da la línea), −1 el otro (calibracion_mercados.py)",
  "ligas": {
   "NHL": {
-   "Total de goles": [
-    1.0907,
-    0.049
-   ],
    "Marcador exacto (con prórroga)": [
-    1.0609,
-    -0.0203
+    1.0621,
+    -0.0209
+   ],
+   "Total de goles": [
+    1.0893,
+    0.0518
    ]
   },
   "MLB": {
@@ -19,24 +19,24 @@
   },
   "LMP": {
    "Total de carreras": [
-    0.9597,
-    0.1845
+    0.9607,
+    0.2008
    ]
   },
   "NCAAM": {
    "Hándicap": [
-    1.1088,
-    0.1074
+    1.1132,
+    0.1149
    ]
   },
   "NCAAW": {
-   "Margen": [
-    1.1743,
-    0.2345
-   ],
    "Hándicap": [
-    1.17,
-    0.28
+    1.1714,
+    0.2856
+   ],
+   "Margen": [
+    1.177,
+    0.2382
    ]
   }
  }
