@@ -79,7 +79,7 @@
   "rec_acierto": 0.6561264822134387,
   "ll_modelo_mismo": 0.6758874701800874,
   "ac_juegos": 1365,
-  "ac_cobertura": 0.4349,
+  "ac_cobertura": 0.4344,
   "ac_prob_media": 0.8449,
   "ac_acierto": 0.8586
  },
