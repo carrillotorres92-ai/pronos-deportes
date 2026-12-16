@@ -3079,3 +3079,80 @@ ncaaw-20261217-dsu-wis,NCAAW,2026-12-17,Wisconsin,Delaware State,0.9821,80.93,51
 ncaaw-20261217-eiu-dep,NCAAW,2026-12-17,DePaul,Eastern Illinois,0.8893,77.9,61.01,hc:L:-13.5,DePaul -13.5,0.6781,2026-12-15T14:59:24Z,ml:L,Gana DePaul,0.8893
 ncaaw-20261217-del-stbk,NCAAW,2026-12-17,Stony Brook,Delaware,0.7437,65.43,56.4,ml:L,Gana Stony Brook,0.7437,2026-12-15T14:59:24Z,,,
 ncaaw-20261217-cam-ecu,NCAAW,2026-12-17,East Carolina,Campbell,0.7091,67.66,60.06,ml:L,Gana East Carolina,0.7091,2026-12-15T14:59:24Z,,,
+nba-20261222-dal-gs,NBA,2026-12-22,Golden State Warriors,Dallas Mavericks,0.5115,113.19,112.79,pts:L:U:117.5,Golden State Warriors: menos de 117.5,0.6449,2026-12-16T14:44:30Z,,,
+nba-20261222-det-okc,NBA,2026-12-22,Oklahoma City Thunder,Detroit Pistons,0.5064,108.25,108.04,pts:V:U:112.5,Detroit Pistons: menos de 112.5,0.6496,2026-12-16T14:44:30Z,,,
+nba-20261222-tor-wsh,NBA,2026-12-22,Washington Wizards,Toronto Raptors,0.3326,110.8,116.99,ml:V,Gana Toronto Raptors,0.6674,2026-12-16T14:44:30Z,,,
+nhl-20261222-stl-tbl,NHL,2026-12-22,Tampa Bay Lightning,St. Louis Blues,0.6051,3.42,2.72,hc:L:1.5,Tampa Bay Lightning +1.5,0.8165,2026-12-16T14:44:30Z,hc:L:1.5,Tampa Bay Lightning +1.5,0.8165
+nhl-20261222-bos-nyi,NHL,2026-12-22,New York Islanders,Boston Bruins,0.4814,2.96,3.09,hc:V:-1.5,Boston Bruins +1.5,0.7508,2026-12-16T14:44:30Z,,,
+nhl-20261222-njd-nyr,NHL,2026-12-22,New York Rangers,New Jersey Devils,0.437,2.95,3.37,hc:V:-1.5,New Jersey Devils +1.5,0.7809,2026-12-16T14:44:30Z,,,
+nhl-20261222-buf-pit,NHL,2026-12-22,Pittsburgh Penguins,Buffalo Sabres,0.4812,3.29,3.42,hc:V:-1.5,Buffalo Sabres +1.5,0.7386,2026-12-16T14:44:30Z,,,
+nhl-20261222-mtl-cbj,NHL,2026-12-22,Columbus Blue Jackets,Montréal Canadiens,0.437,2.68,3.16,hc:V:-1.5,Montréal Canadiens +1.5,0.7977,2026-12-16T14:44:30Z,,,
+nhl-20261222-tor-det,NHL,2026-12-22,Detroit Red Wings,Toronto Maple Leafs,0.5605,3.22,2.83,hc:L:1.5,Detroit Red Wings +1.5,0.7824,2026-12-16T14:44:30Z,,,
+nhl-20261222-wpg-nsh,NHL,2026-12-22,Nashville Predators,Winnipeg Jets,0.5223,3.15,3.04,hc:L:1.5,Nashville Predators +1.5,0.7443,2026-12-16T14:44:30Z,,,
+nhl-20261222-cgy-dal,NHL,2026-12-22,Dallas Stars,Calgary Flames,0.6532,3.39,2.46,hc:L:1.5,Dallas Stars +1.5,0.8461,2026-12-16T14:44:30Z,hc:L:1.5,Dallas Stars +1.5,0.8461
+nhl-20261222-lak-min,NHL,2026-12-22,Minnesota Wild,Los Angeles Kings,0.6173,3.35,2.69,hc:L:1.5,Minnesota Wild +1.5,0.8137,2026-12-16T14:44:30Z,hc:L:1.5,Minnesota Wild +1.5,0.8137
+nhl-20261222-sjs-sea,NHL,2026-12-22,Seattle Kraken,San Jose Sharks,0.5651,3.58,3.15,hc:L:1.5,Seattle Kraken +1.5,0.7743,2026-12-16T14:44:30Z,,,
+nhl-20261222-vgk-ana,NHL,2026-12-22,Anaheim Ducks,Vegas Golden Knights,0.4918,3.37,3.38,hc:V:-1.5,Vegas Golden Knights +1.5,0.7226,2026-12-16T14:44:30Z,,,
+lmp-20261222-maz-jal,LMP,2026-12-22,Charros de Jalisco,Venados de Mazatlán,0.6377,5.87,4.41,hc:L:1.5,Charros de Jalisco +1.5,0.733,2026-12-16T14:44:30Z,,,
+lmp-20261222-nay-cul,LMP,2026-12-22,Tomateros de Culiacán,Jaguares de Nayarit,0.6323,6.0,4.67,hc:L:1.5,Tomateros de Culiacán +1.5,0.7182,2026-12-16T14:44:30Z,,,
+lmp-20261222-moc-obr,LMP,2026-12-22,Yaquis de Obregón,Cañeros de Los Mochis,0.5427,4.35,4.01,hc:L:1.5,Yaquis de Obregón +1.5,0.6817,2026-12-16T14:44:30Z,,,
+lmp-20261222-mxc-her,LMP,2026-12-22,Naranjeros de Hermosillo,Águilas de Mexicali,0.5204,4.15,4.16,hc:V:-1.5,Águilas de Mexicali +1.5,0.6554,2026-12-16T14:44:30Z,,,
+lmp-20261222-nav-gsv,LMP,2026-12-22,Algodoneros de Guasave,Mayos de Navojoa,0.5985,5.15,4.34,hc:L:1.5,Algodoneros de Guasave +1.5,0.7002,2026-12-16T14:44:30Z,,,
+ncaam-20261218-sou-pac,NCAAM,2026-12-18,Pacific,Southern,0.8546,78.53,65.48,hc:L:-9.5,Pacific -9.5,0.6519,2026-12-16T14:44:30Z,ml:L,Gana Pacific,0.8546
+ncaam-20261218-unm-uci,NCAAM,2026-12-18,UC Irvine,New Mexico,0.4697,75.07,76.03,pts:L:U:79.5,UC Irvine: menos de 79.5,0.6598,2026-12-16T14:44:30Z,,,
+ncaam-20261218-iona-smc,NCAAM,2026-12-18,Saint Mary's,Iona,0.9278,81.2,63.16,pts:V:U:67.5,Iona: menos de 67.5,0.6569,2026-12-16T14:44:30Z,,,
+ncaam-20261218-sjsu-stan,NCAAM,2026-12-18,Stanford,San José State,0.8179,79.18,67.97,ml:L,Gana Stanford,0.8179,2026-12-16T14:44:30Z,ml:L,Gana Stanford,0.8179
+ncaam-20261218-isu-most,NCAAM,2026-12-18,Missouri State,Iowa State,0.048,57.94,78.57,hc:V:16.5,Iowa State -16.5,0.6705,2026-12-16T14:44:30Z,,,
+ncaam-20261218-web-ucsb,NCAAM,2026-12-18,UC Santa Barbara,Weber State,0.8827,83.01,68.32,hc:L:-10.5,UC Santa Barbara -10.5,0.6726,2026-12-16T14:44:30Z,ml:L,Gana UC Santa Barbara,0.8827
+ncaam-20261218-pepp-mont,NCAAM,2026-12-18,Montana,Pepperdine,0.6235,74.89,71.02,pts:V:U:75.5,Pepperdine: menos de 75.5,0.6616,2026-12-16T14:44:30Z,,,
+ncaam-20261218-alst-af,NCAAM,2026-12-18,Air Force,Alabama State,0.6202,75.4,71.63,pts:V:O:67.5,Alabama State: más de 67.5,0.6496,2026-12-16T14:44:30Z,,,
+ncaam-20261218-hpu-lsu,NCAAM,2026-12-18,LSU,High Point,0.605,80.48,77.21,pts:L:O:76.5,LSU: más de 76.5,0.6446,2026-12-16T14:44:30Z,,,
+ncaam-20261218-utu-ucr,NCAAM,2026-12-18,UC Riverside,Utah Tech,0.588,77.11,74.38,pts:L:U:81.5,UC Riverside: menos de 81.5,0.6586,2026-12-16T14:44:30Z,,,
+ncaam-20261218-uni-siu,NCAAM,2026-12-18,Southern Illinois,Northern Iowa,0.6411,75.03,70.58,hc:L:-0.5,Southern Illinois -0.5,0.665,2026-12-16T14:44:30Z,,,
+ncaam-20261218-bel-brad,NCAAM,2026-12-18,Bradley,Belmont,0.4388,71.99,73.92,pts:V:O:69.5,Belmont: más de 69.5,0.6595,2026-12-16T14:44:30Z,,,
+ncaam-20261218-lr-ksu,NCAAM,2026-12-18,Kansas State,Little Rock,0.8019,82.24,71.76,ml:L,Gana Kansas State,0.8019,2026-12-16T14:44:30Z,ml:L,Gana Kansas State,0.8019
+ncaam-20261218-scst-wich,NCAAM,2026-12-18,Wichita State,South Carolina State,0.946,83.36,63.48,hc:L:-16.5,Wichita State -16.5,0.646,2026-12-16T14:44:30Z,,,
+ncaam-20261218-mvsu-tuln,NCAAM,2026-12-18,Tulane,Mississippi Valley State,0.9379,82.07,63.05,pts:V:U:67.5,Mississippi Valley State: menos de 67.5,0.6604,2026-12-16T14:44:30Z,,,
+ncaam-20261218-sdst-eku,NCAAM,2026-12-18,Eastern Kentucky,South Dakota State,0.427,77.03,79.33,pts:L:U:81.5,Eastern Kentucky: menos de 81.5,0.6611,2026-12-16T14:44:30Z,,,
+ncaam-20261218-siue-val,NCAAM,2026-12-18,Valparaiso,SIU Edwardsville,0.7336,73.47,65.77,ml:L,Gana Valparaiso,0.7336,2026-12-16T14:44:30Z,,,
+ncaam-20261218-drke-dav,NCAAM,2026-12-18,Davidson,Drake,0.6736,70.43,64.88,ml:L,Gana Davidson,0.6736,2026-12-16T14:44:30Z,,,
+ncaam-20261218-unco-cofc,NCAAM,2026-12-18,Charleston,Northern Colorado,0.707,82.41,75.69,ml:L,Gana Charleston,0.707,2026-12-16T14:44:30Z,,,
+ncaam-20261218-lem-spu,NCAAM,2026-12-18,Saint Peter's,Le Moyne,0.7073,71.89,65.16,ml:L,Gana Saint Peter's,0.7073,2026-12-16T14:44:30Z,,,
+ncaam-20261218-fdu-l-md,NCAAM,2026-12-18,Loyola Maryland,Fairleigh Dickinson,0.587,73.77,71.07,pts:V:U:75.5,Fairleigh Dickinson: menos de 75.5,0.6599,2026-12-16T14:44:30Z,,,
+ncaam-20261218-cam-ecu,NCAAM,2026-12-18,East Carolina,Campbell,0.4848,75.69,76.18,pts:L:U:79.5,East Carolina: menos de 79.5,0.6387,2026-12-16T14:44:30Z,,,
+ncaam-20261218-w&m-rich,NCAAM,2026-12-18,Richmond,William & Mary,0.6508,83.87,79.09,pts:L:O:79.5,Richmond: más de 79.5,0.6577,2026-12-16T14:44:30Z,,,
+ncaam-20261218-gast-pitt,NCAAM,2026-12-18,Pittsburgh,Georgia State,0.8947,81.36,65.88,hc:L:-11.5,Pittsburgh -11.5,0.6656,2026-12-16T14:44:30Z,ml:L,Gana Pittsburgh,0.8947
+ncaam-20261218-nhvn-stbk,NCAAM,2026-12-18,Stony Brook,New Haven,0.8044,70.47,59.88,ml:L,Gana Stony Brook,0.8044,2026-12-16T14:44:30Z,ml:L,Gana Stony Brook,0.8044
+ncaam-20261218-bing-nia,NCAAM,2026-12-18,Niagara,Binghamton,0.599,72.34,69.26,pts:V:U:73.5,Binghamton: menos de 73.5,0.6534,2026-12-16T14:44:30Z,,,
+ncaam-20261218-gcu-fla,NCAAM,2026-12-18,Florida,Grand Canyon,0.7477,79.09,70.85,ml:L,Gana Florida,0.7477,2026-12-16T14:44:30Z,,,
+ncaam-20261218-miz-iu,NCAAM,2026-12-18,Indiana,Missouri,0.7174,80.67,73.57,ml:L,Gana Indiana,0.7174,2026-12-16T14:44:30Z,,,
+ncaam-20261218-usi-van,NCAAM,2026-12-18,Vanderbilt,Southern Indiana,0.9888,88.67,60.43,hc:L:-24.5,Vanderbilt -24.5,0.658,2026-12-16T14:44:30Z,,,
+ncaam-20261218-csu-nev,NCAAM,2026-12-18,Nevada,Colorado State,0.6016,73.17,70.0,pts:V:U:74.5,Colorado State: menos de 74.5,0.6623,2026-12-16T14:44:30Z,,,
+ncaam-20261218-fau-luc,NCAAM,2026-12-18,Loyola Chicago,Florida Atlantic,0.3996,70.94,74.1,hc:V:-1.5,Florida Atlantic +1.5,0.6364,2026-12-16T14:44:30Z,,,
+ncaam-20261218-clt-uic,NCAAM,2026-12-18,UIC,Charlotte,0.6467,74.35,69.71,hc:L:-0.5,UIC -0.5,0.6709,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-orst-idst,NCAAW,2026-12-18,Idaho State,Oregon State,0.3588,57.71,62.73,hc:V:0.5,Oregon State -0.5,0.7109,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-uci-unm,NCAAW,2026-12-18,New Mexico,UC Irvine,0.3906,60.67,64.53,pts:V:O:60.5,UC Irvine: más de 60.5,0.6462,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-af-pepp,NCAAW,2026-12-18,Pepperdine,Air Force,0.729,67.37,58.96,ml:L,Gana Pepperdine,0.729,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-prst-sea,NCAAW,2026-12-18,Seattle U,Portland State,0.6649,71.79,65.93,hc:L:-2.5,Seattle U -2.5,0.6775,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-bel-van,NCAAW,2026-12-18,Vanderbilt,Belmont,0.8913,78.03,61.0,hc:L:-13.5,Vanderbilt -13.5,0.6826,2026-12-16T14:44:30Z,ml:L,Gana Vanderbilt,0.8913
+ncaaw-20261218-csuf-suu,NCAAW,2026-12-18,Southern Utah,Cal State Fullerton,0.6445,71.44,66.34,hc:L:-1.5,Southern Utah -1.5,0.6845,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-nev-pac,NCAAW,2026-12-18,Pacific,Nevada,0.7064,65.39,57.9,ml:L,Gana Pacific,0.7064,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-alcn-unt,NCAAW,2026-12-18,North Texas,Alcorn State,0.9307,73.18,52.73,hc:L:-16.5,North Texas -16.5,0.6948,2026-12-16T14:44:30Z,mg:L:11:999,North Texas gana por 11+,0.839
+ncaaw-20261218-copp-smu,NCAAW,2026-12-18,SMU,Coppin State,0.8595,71.29,56.4,hc:L:-11.5,SMU -11.5,0.6781,2026-12-16T14:44:30Z,ml:L,Gana SMU,0.8595
+ncaaw-20261218-wiu-ill,NCAAW,2026-12-18,Illinois,Western Illinois,0.9593,80.76,56.68,hc:L:-20.5,Illinois -20.5,0.6836,2026-12-16T14:44:30Z,mg:L:11:999,Illinois gana por 11+,0.8993
+ncaaw-20261218-emu-pfw,NCAAW,2026-12-18,Purdue Fort Wayne,Eastern Michigan,0.7508,73.82,64.48,ml:L,Gana Purdue Fort Wayne,0.7508,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-evan-drke,NCAAW,2026-12-18,Drake,Evansville,0.8413,74.47,60.66,ml:L,Gana Drake,0.8413,2026-12-16T14:44:30Z,ml:L,Gana Drake,0.8413
+ncaaw-20261218-oma-niu,NCAAW,2026-12-18,Northern Illinois,Omaha,0.6956,67.27,60.21,ml:L,Gana Northern Illinois,0.6956,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-mrst-shu,NCAAW,2026-12-18,Sacred Heart,Marist,0.5974,60.9,57.51,pts:V:U:61.5,Marist: menos de 61.5,0.645,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-bay-tenn,NCAAW,2026-12-18,Tennessee,Baylor,0.5088,75.81,75.53,pts:L:O:71.5,Tennessee: más de 71.5,0.6559,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-tnst-utc,NCAAW,2026-12-18,Chattanooga,Tennessee State,0.9133,75.26,56.46,hc:L:-15.5,Chattanooga -15.5,0.6756,2026-12-16T14:44:30Z,mg:L:11:999,Chattanooga gana por 11+,0.8043
+ncaaw-20261218-mur-inst,NCAAW,2026-12-18,Indiana State,Murray State,0.1278,76.61,92.35,hc:V:11.5,Murray State -11.5,0.703,2026-12-16T14:44:30Z,ml:V,Gana Murray State,0.8722
+ncaaw-20261218-dart-uri,NCAAW,2026-12-18,Rhode Island,Dartmouth,0.944,69.42,47.46,hc:L:-18.5,Rhode Island -18.5,0.6801,2026-12-16T14:44:30Z,mg:L:11:999,Rhode Island gana por 11+,0.8665
+ncaaw-20261218-how-cbu,NCAAW,2026-12-18,California Baptist,Howard,0.6714,71.46,65.34,hc:L:-2.5,California Baptist -2.5,0.6849,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-hamp-nccu,NCAAW,2026-12-18,North Carolina Central,Hampton,0.2251,55.94,66.4,ml:V,Gana Hampton,0.7749,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-gw-nu,NCAAW,2026-12-18,Northwestern,George Washington,0.5899,67.1,63.98,pts:V:O:59.5,George Washington: más de 59.5,0.6617,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-umbc-md,NCAAW,2026-12-18,Maryland,UMBC,0.9486,80.09,57.55,hc:L:-18.5,Maryland -18.5,0.6974,2026-12-16T14:44:30Z,mg:L:11:999,Maryland gana por 11+,0.8763
+ncaaw-20261218-morg-fiu,NCAAW,2026-12-18,Florida International,Morgan State,0.922,76.14,56.55,hc:L:-15.5,Florida International -15.5,0.6988,2026-12-16T14:44:30Z,mg:L:11:999,Florida International gana por 11+,0.8215
+ncaaw-20261218-w&m-penn,NCAAW,2026-12-18,Pennsylvania,William & Mary,0.7952,66.8,55.42,ml:L,Gana Pennsylvania,0.7952,2026-12-16T14:44:30Z,,,
+ncaaw-20261218-ewu-chst,NCAAW,2026-12-18,Chicago State,Eastern Washington,0.0626,58.27,79.49,hc:V:16.5,Eastern Washington -16.5,0.7167,2026-12-16T14:44:30Z,mg:V:11:999,Eastern Washington gana por 11+,0.8533
+ncaaw-20261218-buck-syr,NCAAW,2026-12-18,Syracuse,Bucknell,0.941,74.11,52.51,hc:L:-17.5,Syracuse -17.5,0.6989,2026-12-16T14:44:30Z,mg:L:11:999,Syracuse gana por 11+,0.8602
